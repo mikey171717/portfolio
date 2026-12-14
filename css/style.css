@@ -1734,3 +1734,6 @@ img.nav__mark { display: block; width: 36px; height: 36px; padding: 0; border: 0
 .loader.is-full .loader__progress { opacity: 0; transform: translateY(10px); }
 .loader.is-done .loader__center { transform: translateY(-60px) scale(1.06); opacity: 0; }
 .loader.is-done .loader__tile, .loader.is-done .loader__glyph { opacity: 0; }
+
+/* Loading screen word: one font, one colour */
+.loader__word em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; margin-left: 0; color: inherit; text-shadow: none; }
