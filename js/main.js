@@ -386,24 +386,27 @@
     var i = 0;
     function letters(t) { return t.split("").map(function (ch) { return '<span style="--i:' + (i++) + '">' + esc(ch) + "</span>"; }).join(""); }
     word.innerHTML = letters("Port") + "<em>" + letters("folio") + "</em>";
-    var start = null, DURATION = 1900, finished = false;
+    // stagger the floating tiles and code glyphs so they arrive one by one
+    $all(".loader__tile", el).forEach(function (t, k) { t.style.setProperty("--k", k); });
+    $all(".loader__glyph", el).forEach(function (g, k) { g.style.setProperty("--k", k); });
+    var start = null, DURATION = 3600, finished = false;
     function finish() {
       if (finished) return; finished = true;
       try { sessionStorage.setItem("intro-seen", "1"); } catch (e) {}
       el.classList.add("is-done");
-      root.classList.remove("is-loading");
-      done();
-      setTimeout(function () { el.remove(); }, 700);
+      // let the curtain start lifting before the page underneath begins its own entrance
+      setTimeout(function () { root.classList.remove("is-loading"); done(); }, 350);
+      setTimeout(function () { el.remove(); }, 1500);
     }
     function tick(t) {
       if (start === null) start = t;
       var p = Math.min(1, (t - start) / DURATION), eased = 1 - Math.pow(1 - p, 3);
       bar.style.setProperty("--p", (eased * 100).toFixed(1));
       pct.textContent = ("00" + Math.round(eased * 100)).slice(-3);
-      if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 250);
+      if (p < 1) requestAnimationFrame(tick); else { el.classList.add("is-full"); setTimeout(finish, 650); }
     }
     requestAnimationFrame(tick);
-    setTimeout(finish, DURATION + 1200); // in case animation frames are paused
+    setTimeout(finish, DURATION + 1800); // in case animation frames are paused
     el.addEventListener("click", finish); // a click skips it
   }
 

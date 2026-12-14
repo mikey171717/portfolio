@@ -651,14 +651,14 @@ h1, h2, h3, h4 { font-weight: 600; }
 
 /* ---------- Loading screen ---------- */
 .loader { display: none; }
-.is-loading .loader {
+.is-loading .loader, .loader.is-done {
   position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; overflow: hidden;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
     radial-gradient(ellipse 55% 60% at 18% 30%, color-mix(in srgb, var(--accent-strong) 20%, transparent), transparent 70%),
     radial-gradient(ellipse 70% 65% at 50% 50%, color-mix(in srgb, var(--accent-strong) 16%, var(--bg)), var(--bg) 75%);
   /* Safety net: fades away on its own even if the script never runs */
-  animation: loader-out .6s ease 4.5s forwards;
+  animation: loader-out .8s ease 7.5s forwards;
 }
 .is-loading body { overflow: hidden; }
 .loader.is-done { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
@@ -1701,3 +1701,36 @@ img.nav__mark { display: block; width: 36px; height: 36px; padding: 0; border: 0
 /* Contact runs closer to the footer; no divider line */
 .section.contact { padding-bottom: clamp(40px, 5vw, 64px); }
 .site-footer, .site-footer[data-theme="light"] { border-top: 0; padding-top: 8px; }
+
+/* ---------- Loading screen: slower, layered entrance and a curtain exit ----------
+   ring and arcs draw in, code glyphs and app tiles arrive one by one, the word spells itself out,
+   the progress line fills; at 100% the word lifts and the whole screen slides up like a curtain. */
+.is-loading .loader { transition: transform 1.2s cubic-bezier(.76, 0, .24, 1), opacity .9s ease .3s; }
+.loader.is-done { opacity: 1; visibility: visible; transform: translateY(-100%); transition: transform 1.2s cubic-bezier(.76, 0, .24, 1); }
+.loader__ring { animation: ring-in 1.6s cubic-bezier(.22, 1, .36, 1) both, ring-breathe 5s ease-in-out 1.6s infinite; }
+@keyframes ring-in { from { opacity: 0; scale: .7; rotate: -25deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes ring-breathe { 50% { scale: 1.035; } }
+.loader__arcs path { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: arc-draw 2.6s cubic-bezier(.22, 1, .36, 1) .3s forwards; }
+.loader__arcs path + path { animation-delay: .6s; }
+@keyframes arc-draw { to { stroke-dashoffset: 0; } }
+.loader__glyph { opacity: 0; animation: glyph-in 1.1s cubic-bezier(.22, 1, .36, 1) forwards, glyph-drift 6s ease-in-out infinite; animation-delay: calc(.9s + var(--k, 0) * 220ms), calc(2s + var(--k, 0) * 400ms); }
+@keyframes glyph-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes glyph-drift { 50% { translate: 0 -8px; } }
+.loader__tile { animation: tile-in 1.1s cubic-bezier(.34, 1.4, .5, 1) forwards, bob 5.5s ease-in-out infinite; animation-delay: calc(.5s + var(--k, 0) * 180ms), var(--d); }
+@keyframes tile-in { from { opacity: 0; scale: .4; translate: 0 30px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.loader__kicker span { animation: kicker-in 1.2s cubic-bezier(.22, 1, .36, 1) .2s both; }
+.loader__kicker span::before, .loader__kicker span::after { transform-origin: center; animation: line-grow 1.2s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.loader__kicker small { animation: kicker-in 1s cubic-bezier(.22, 1, .36, 1) .7s both; }
+@keyframes kicker-in { from { opacity: 0; letter-spacing: .6em; } to { opacity: 1; } }
+@keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.loader__word span, .loader__word em span { animation-duration: 1s; animation-delay: calc(.6s + var(--i) * 95ms); }
+.loader__progress { animation: rise-in 1.1s cubic-bezier(.22, 1, .36, 1) .9s backwards; }
+.loader__bar span { position: relative; overflow: hidden; }
+.loader__bar span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); translate: -100% 0; animation: bar-shine 1.6s ease-in-out infinite; }
+@keyframes bar-shine { to { translate: 100% 0; } }
+/* at 100%: the word lifts and the details fade before the curtain rises */
+.loader__center, .loader__progress, .loader__tile, .loader__glyph { transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .7s ease; }
+.loader.is-full .loader__center { transform: translateY(-14px) scale(1.04); }
+.loader.is-full .loader__progress { opacity: 0; transform: translateY(10px); }
+.loader.is-done .loader__center { transform: translateY(-60px) scale(1.06); opacity: 0; }
+.loader.is-done .loader__tile, .loader.is-done .loader__glyph { opacity: 0; }
