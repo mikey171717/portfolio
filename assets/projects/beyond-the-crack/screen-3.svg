@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#E3E6EA"/>
+  <rect x="300" y="40" width="200" height="420" rx="28" fill="#fff" stroke="#9AA2AC" stroke-width="4"/>
+  <rect x="318" y="76" width="164" height="300" rx="8" fill="#ECEEF0" stroke="#CDD2D8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" fill="#535B65">Risk level and actions</text>
+  <text x="400" y="232" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#535B65">Screenshot</text>
+  <text x="400" y="250" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#535B65">placeholder</text>
+  <text x="400" y="488" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#535B65">Replace with assets/projects/beyond-the-crack/screen-3.png</text>
+</svg>

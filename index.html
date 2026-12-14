@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mike John Migore | IT Student and Aspiring Developer</title>
+    <meta name="claude:search" content="A personal portfolio website for an IT student, showing projects, skills and certificates with a downloadable resume. Visitors open project details with screenshots and view certificates in a lightbox. Dark design with a teal glow, a grid background, a short loading screen and a swinging lanyard ID card you can drag. Also known as a developer portfolio or personal homepage.">
+  <meta name="description" content="Portfolio of Mike John Ygaña Migore, a 4th-year BS Information Technology student at Pampanga State University building mobile, web, and AI projects.">
+  <meta name="author" content="Mike John Ygaña Migore">
+  <meta name="theme-color" content="#101012">
+  <!-- After deploying, replace your-username.github.io with your live address (4 places). -->
+  <link rel="canonical" href="https://your-username.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mike John Migore | IT Student and Aspiring Developer">
+  <meta property="og:description" content="Mobile, web, and AI projects by a 4th-year BSIT student at Pampanga State University.">
+  <meta property="og:url" content="https://your-username.github.io/">
+  <meta property="og:image" content="https://your-username.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mike John Migore, IT Student and Aspiring Developer">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function () {
+      try { localStorage.removeItem("theme"); } catch (e) {}
+      document.documentElement.classList.add("js");
+      // Short "Portfolio" loading screen: once per visit, never with reduced motion
+      var seen = false;
+      try { seen = sessionStorage.getItem("intro-seen") === "1"; } catch (e) {}
+      if (!seen && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("is-loading");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loading screen (shown briefly on the first visit) -->
+  <div class="loader" data-loader aria-hidden="true">
+    <span class="loader__ring"></span>
+    <svg class="loader__arcs" viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="M-40 230 C 400 60, 1100 40, 1640 190"/><path d="M-40 720 C 500 560, 1200 600, 1640 470"/></svg>
+    <span class="loader__glyph" style="top:12%;left:29%">&lt;/&gt;</span>
+    <span class="loader__glyph" style="bottom:13%;right:27%">{ }</span>
+    <span class="loader__glyph loader__glyph--ticks" style="bottom:12%;left:23%">|||||</span>
+    <span class="loader__glyph" style="top:48%;right:12%">&mdash;</span>
+    <span class="loader__tile" style="--c1:#F06A3C;--c2:#D9441C;--c3:#9E2E10;--r:-10deg;--d:0s;top:14%;left:10%"><i style="-webkit-mask-image:url(assets/icons/html.svg);mask-image:url(assets/icons/html.svg)"></i></span>
+    <span class="loader__tile loader__tile--dark" style="--c1:#2A2A2E;--c2:#1A1A1E;--c3:#0A0A0B;--r:9deg;--d:-1.4s;top:16%;right:11%"><i style="-webkit-mask-image:url(assets/icons/flutter.svg);mask-image:url(assets/icons/flutter.svg)"></i></span>
+    <span class="loader__tile" style="--c1:#4A8BC8;--c2:#2F6699;--c3:#1D4469;--r:-14deg;--d:-2.2s;bottom:22%;left:14%"><i style="-webkit-mask-image:url(assets/icons/python.svg);mask-image:url(assets/icons/python.svg)"></i></span>
+    <span class="loader__tile loader__tile--ink" style="--c1:#F7DF1E;--c2:#E2C80C;--c3:#A58F00;--r:8deg;--d:-0.7s;bottom:15%;left:58%"><i style="-webkit-mask-image:url(assets/icons/javascript.svg);mask-image:url(assets/icons/javascript.svg)"></i></span>
+    <span class="loader__tile" style="--c1:#FFA51F;--c2:#F57C00;--c3:#B35300;--r:12deg;--d:-3s;bottom:20%;right:16%"><i style="-webkit-mask-image:url(assets/icons/firebase.svg);mask-image:url(assets/icons/firebase.svg)"></i></span>
+    <span class="loader__tile loader__tile--wide" style="--c1:#3D8FDB;--c2:#1F6CB4;--c3:#124A80;--r:6deg;--d:-1.9s;top:46%;left:4%"><i style="-webkit-mask-image:url(assets/icons/css.svg);mask-image:url(assets/icons/css.svg)"></i></span>
+    <div class="loader__center">
+      <p class="loader__kicker"><span>Welcome to my</span><small data-loader-year>2026</small></p>
+      <p class="loader__word" data-loader-word>Portfolio</p>
+    </div>
+    <div class="loader__progress">
+      <div class="loader__row"><span>Loading portfolio</span><span class="loader__pct" data-loader-pct>000</span></div>
+      <div class="loader__bar"><span data-loader-bar></span></div>
+    </div>
+  </div>
+
+  <!-- Teal light that drifts toward the pointer, over a faint grid -->
+  <div class="ambient" aria-hidden="true"><span class="ambient__a"></span><span class="ambient__b"></span><span class="ambient__c"></span><span class="ambient__d"></span></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="#hero" aria-label="Mike John, back to top"><img class="nav__mark" src="assets/logo.svg?v=3" alt="" width="34" height="34"><span class="nav__name">Mike <span>John</span></span></a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__tools">
+        <a class="nav__cta" href="assets/resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>View Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+        <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="visually-hidden">Menu</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-name">
+      <div class="container hero__inner">
+        <div class="hero__text" data-hero-text>
+          <h1 id="hero-name" class="hero__name">Mike John Ygaña Migore</h1>
+        </div>
+      </div>
+      <!-- Hanging ID card: drag it and let go to swing it -->
+      <div class="lanyard" data-lanyard aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about">
+          <header class="about__head reveal">
+            <h2 id="about-title" class="about__title">About <span>Me</span></h2>
+          </header>
+          <div class="about__bio reveal" data-about-bio></div>
+          <div class="about__visual reveal" data-about-photo aria-hidden="true"></div>
+        </div>
+        <div class="stats stats--row reveal" data-stats></div>
+
+        <div class="edu-honors reveal">
+          <article class="spot edu-panel">
+            <h3 class="edu-panel__title">Education</h3>
+            <ol class="timeline" data-timeline></ol>
+          </article>
+          <article class="spot edu-panel">
+            <h3 class="edu-panel__title">Honors</h3>
+            <ul class="honors" data-honors></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 id="skills-title" class="title title--case">Tools &amp; <em>technologies</em> I work with</h2>
+          <p class="section__sub">Pick an area to narrow the list. Each card says what I used the tool for and in which projects.</p>
+        </div>
+        <div class="skills spotlight" data-skills></div>
+        <h3 class="subtitle title--case reveal">What I can <em>help</em> with</h3>
+        <ul class="expertise spotlight" data-expertise></ul>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO: folders, a zooming title, then projects and certificates in tabs -->
+    <section class="section folders-sec" aria-label="Portfolio at a glance">
+      <div class="container">
+        <div class="folders" data-folders></div>
+        <p class="folders-hint">Scroll down to show more<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      </div>
+    </section>
+
+    <div class="zoomword" data-zoomword aria-hidden="true">
+      <div class="zoomword__stage"><span class="zoomword__text">PORTFOLIO</span></div>
+    </div>
+
+    <section class="section portfolio" id="projects" aria-labelledby="portfolio-title">
+      <div class="container">
+        <h2 id="portfolio-title" class="pf-title">Portfolio</h2>
+        <div class="pf-tabs" role="tablist" aria-label="Portfolio" data-tabs>
+          <button type="button" class="pf-tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" data-tab="projects">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Projects
+          </button>
+          <button type="button" class="pf-tab" role="tab" id="tab-certs" aria-controls="panel-certs" aria-selected="false" tabindex="-1" data-tab="certs">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9 13.5-1.5 7.5 4.5-2.5 4.5 2.5-1.5-7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Certificates
+          </button>
+        </div>
+
+        <div class="pf-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+          <div class="rail-wrap" data-rail>
+            <div class="projects rail" data-projects role="region" aria-roledescription="carousel" aria-label="Projects. Use the left and right arrow keys to move" tabindex="0"></div>
+            <button type="button" class="rail__nav rail__nav--prev" data-rail-prev aria-label="Scroll projects back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="rail__nav rail__nav--next" data-rail-next aria-label="Scroll projects forward"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="pf-panel" role="tabpanel" id="panel-certs" aria-labelledby="tab-certs" hidden>
+          <div class="rail-wrap" data-rail>
+            <div class="certs rail" data-certs role="region" aria-roledescription="carousel" aria-label="Certificates. Use the left and right arrow keys to move" tabindex="0"></div>
+            <button type="button" class="rail__nav rail__nav--prev" data-rail-prev aria-label="Scroll certificates back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="rail__nav rail__nav--next" data-rail-next aria-label="Scroll certificates forward"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" data-theme="light" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__intro reveal">
+          <h2 id="contact-title" class="title title--xl">Let's build <span class="grad">something together</span></h2>
+          <p class="section__sub">Have an OJT slot, a project, or a question? Send me a message and I'll reply by email.</p>
+          <div class="contact__direct">
+            <a class="contact__email" data-contact-email href="#"></a>
+            <button class="btn btn--ghost btn--small" type="button" data-copy-email>Copy email</button>
+          </div>
+          <ul class="socials" data-socials></ul>
+        </div>
+
+        <form class="contact__form reveal" data-contact-form novalidate>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+            <p class="field__error" id="cf-name-err" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email address</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+            <p class="field__error" id="cf-email-err" hidden>Enter an email address like name@example.com.</p>
+          </div>
+          <fieldset class="field">
+            <legend>What's it about?</legend>
+            <div class="topics">
+              <label><input type="radio" name="topic" value="OJT placement" checked><span>OJT placement</span></label>
+              <label><input type="radio" name="topic" value="A project"><span>A project</span></label>
+              <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+            <p class="field__error" id="cf-message-err" hidden>Write a message before sending.</p>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-theme="light">
+    <div class="container site-footer__inner">
+      <p>&copy; <span data-year>2026</span> Mike John Ygaña Migore. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#hero" data-to-top aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <!-- Project details -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__inner" data-modal-body></div>
+  </dialog>
+
+  <!-- Viewer for certificates and screenshots -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__inner">
+      <div class="viewer__bar">
+        <p class="viewer__count" data-viewer-count></p>
+        <div class="viewer__nav">
+          <button type="button" class="icon-btn" data-viewer-prev aria-label="Previous">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-viewer-next aria-label="Next">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-viewer-close aria-label="Close viewer">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <figure class="viewer__figure"><img src="" alt="" data-viewer-img></figure>
+      <div class="viewer__info">
+        <div>
+          <p class="viewer__meta" data-viewer-meta></p>
+          <h2 class="viewer__title" id="viewer-title" data-viewer-title></h2>
+        </div>
+        <div data-viewer-action></div>
+      </div>
+      <div class="viewer__dots" data-viewer-dots></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This site needs JavaScript turned on to show projects and certificates.</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
