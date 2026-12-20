@@ -1126,11 +1126,14 @@
     var ticking = false;
     function update() {
       ticking = false;
+      // in one column the text sits below the ID card, so it must stay visible while you scroll to it
+      if (window.innerWidth < 960) { text.style.transform = ""; text.style.opacity = ""; return; }
       var h = window.innerHeight, y = Math.min(window.scrollY, h);
       text.style.transform = y > 0 ? "translate3d(0," + (y * 0.16).toFixed(1) + "px,0)" : "";
       text.style.opacity = y > 0 ? String(Math.max(0, 1 - y / (h * 0.85)).toFixed(3)) : "";
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
     update();
   }
 
