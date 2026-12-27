@@ -270,7 +270,7 @@ window.PORTFOLIO = {
       thumbnail: "assets/projects/valentique/home.jpg",
       thumbnailAlt: "VALENTIQUE home page: a serif 'Premium Bags For Every Occasion' headline on a soft stone background, next to a framed photo of a woman carrying a beige tote",
       links: {
-        demo: "",   // add the live link once it's hosted
+        demo: "demos/valentique/index.html",
         github: ""
       },
       features: [
@@ -313,7 +313,7 @@ window.PORTFOLIO = {
       thumbnail: "assets/projects/eboto/admin.jpg",
       thumbnailAlt: "eBoto admin dashboard: stat cards for registered voters, ballots cast and the leading candidate, above bar charts of votes for President and Vice President",
       links: {
-        demo: "",   // add the live link once it's hosted
+        demo: "demos/eboto/index.html",
         github: ""
       },
       features: [
@@ -359,7 +359,7 @@ window.PORTFOLIO = {
       thumbnail: "assets/projects/healthwell/book-time.jpg",
       thumbnailAlt: "HealthWell booking step 3: earlier steps folded into summary lines, a strip of open days for a cardiologist, and time slots with taken times crossed out",
       links: {
-        demo: "",   // add the live link once it's hosted
+        demo: "demos/healthwell/index.html",
         github: ""
       },
       features: [

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - VALENTIQUE</title>
+    <meta name="description" content="The story behind VALENTIQUE, a bag boutique from Candaba, Pampanga.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="VALENTIQUE, home"><img src="images/logo-mark.svg" alt="" width="38" height="38"><span>VALENTIQUE</span></a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html" class="active" aria-current="page">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" class="cart-button" id="cartButton" aria-label="Open cart" aria-expanded="false" aria-controls="cartSidebar">
+                        <i data-icon="shopping-bag"></i>
+                        <span class="cart-count" id="cartCount" aria-hidden="true" hidden>0</span>
+                    </button>
+                    <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i data-icon="menu"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h2 id="cartTitle">Shopping Cart</h2>
+            <button type="button" class="close-cart" id="closeCart" aria-label="Close cart"><i data-icon="x"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon"><i data-icon="shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">₱0.00</span>
+            </div>
+            <button type="button" class="checkout-button" id="checkoutButton">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <main id="main">
+
+    <!-- Hero Section - Our Story -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="page-hero-title">Our Story</h1>
+            <p class="page-hero-subtitle">Crafting quality bags</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-main">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title"> About VALENTIQUE </h2>
+                    <p>VALENTIQUE began with a simple mission: to provide high-quality bags that combine functionality, style, and durability. What started as a small boutique has grown into a trusted destination for bag enthusiasts worldwide.</p>
+                    
+                    <p>We believe that a great bag is more than just an accessory—it's a companion on your life's journey. Whether you're commuting to work, exploring new cities, or simply running daily errands, your bag should enhance your experience, not complicate it.</p>
+                    
+                    <p>Every product in our collection is carefully selected and tested to ensure it meets our rigorous standards. We partner with skilled artisans and manufacturers who share our commitment to quality and ethical production practices.</p>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder" role="img" aria-label="Close-up of a hand holding a cream top-handle bag">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Drives Us Section -->
+    <section class="what-drives-us">
+        <div class="container">
+            <h2 class="section-title">What Drives Us</h2>
+            <p class="section-subtitle">Our commitment to excellence is built on three core principles</p>
+            
+            <div class="drives-grid">
+                <div class="drive-card">
+                    <div class="drive-icon"><i data-icon="gem"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>We source only the finest materials and work with experienced craftsmen to ensure every bag meets our exacting standards. From genuine leather to durable canvas, every material is chosen for its longevity and aesthetic appeal.</p>
+                    <ul class="drive-features">
+                        <li>Carefully selected premium materials</li>
+                        <li>Expert craftsmanship on every piece</li>
+                        <li>Rigorous quality control processes</li>
+                        <li>Sustainable and ethical sourcing</li>
+                    </ul>
+                </div>
+
+                <div class="drive-card">
+                    <div class="drive-icon"><i data-icon="shield-check"></i></div>
+                    <h3>Performance Driven</h3>
+                    <p>Our bags are designed to perform in real-world conditions. We focus on practical features that make a difference in your daily life, from ergonomic designs to thoughtful organization systems.</p>
+                    <ul class="drive-features">
+                        <li>Thoughtful design for everyday use</li>
+                        <li>Durable construction for long-term use</li>
+                        <li>Innovative features and functionality</li>
+                        <li>Weather-resistant materials</li>
+                    </ul>
+                </div>
+
+                <div class="drive-card">
+                    <div class="drive-icon"><i data-icon="heart-handshake"></i></div>
+                    <h3>Customer Focused</h3>
+                    <p>Your satisfaction is our top priority. We're committed to providing an exceptional shopping experience, from browsing our collection to receiving your perfect bag and beyond.</p>
+                    <ul class="drive-features">
+                        <li>Responsive customer support team</li>
+                        <li>30-day hassle-free returns</li>
+                        <li>Detailed product information</li>
+                        <li>Free shipping on every order</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="about-banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2>Join Our Community</h2>
+                <p>Discover why thousands of customers trust VALENTIQUE for their bag needs. Experience the difference that quality and care can make.</p>
+                <div class="banner-buttons">
+                    <a href="shop.html" class="cta-button primary">Explore Collection</a>
+                    <a href="contact.html" class="cta-button secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><img src="images/logo-mark.svg" alt="" width="34" height="34"><span>VALENTIQUE</span></div>
+                    <p>Your premium destination for quality bags.</p>
+                    <p class="footer-contact">
+                        <span data-store="location"></span>
+                        <a data-store="email" href="#"></a>
+                        <a data-store="phone" href="#"></a>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Categories</h2>
+                    <ul>
+                        <li><a href="shop.html#handbag">Handbags</a></li>
+                        <li><a href="shop.html#totebag">Tote Bags</a></li>
+                        <li><a href="shop.html#crossbag">Crossbody Bags</a></li>
+                        <li><a href="shop.html#shoulderbag">Shoulder Bags</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Follow Us</h2>
+                    <div class="social-links" data-social-links></div>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span data-year>2026</span> VALENTIQUE. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="icons.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  <script src="../demo.js" data-demo="valentique"></script>
+</body>
+</html>

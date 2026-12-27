@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,60&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Clinic staff · HealthWell Medical Center</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-header></header>
+  <main id="main">
+    <div class="wrap">
+      <section class="panel" data-panel="overview">
+        <div class="page-top"><div><h1>Today at HealthWell</h1><p data-today></p></div></div>
+        <dl class="figures" data-figures></dl>
+        <div class="section-title"><h2>Today's visits by department</h2><p data-board-sub></p></div>
+        <div class="board" data-board></div>
+        <div class="duo">
+          <div class="plot"><h2>Bookings, next 14 days</h2><div class="chart-box"><canvas id="c-days" role="img" aria-label="Bar chart of booked appointments per day for the next 14 days"></canvas></div></div>
+          <div class="plot"><h2>Visits by department, last 30 days</h2><div class="chart-box"><canvas id="c-dept" role="img" aria-label="Bar chart of completed visits per department in the last 30 days"></canvas></div></div>
+        </div>
+      </section>
+      <section class="panel" data-panel="appointments" hidden>
+        <div class="page-top"><div><h1>Appointments</h1><p>Every booking, latest date first.</p></div></div>
+        <div class="sheet-box">
+          <div class="toolbar"><div class="toolbar__group"><label class="visually-hidden" for="ap-search">Search</label><input class="search" id="ap-search" type="search" placeholder="Search patient, doctor or reference">
+            <label class="visually-hidden" for="ap-status">Status</label><select class="search" id="ap-status"><option value="">All statuses</option><option value="booked">Booked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="missed">Missed</option></select>
+            <label class="visually-hidden" for="ap-dept">Department</label><select class="search" id="ap-dept"><option value="">All departments</option></select></div><span class="field__hint" data-ap-count></span></div>
+          <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Fee</th><th>Status</th><th></th></tr></thead><tbody data-appts></tbody></table></div>
+        </div>
+      </section>
+      <section class="panel" data-panel="doctors" hidden>
+        <div class="page-top"><div><h1>Doctors</h1><p>Approve new doctors and pause those on leave.</p></div></div>
+        <div data-pending-list></div>
+        <div class="sheet-box"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Department</th><th>Clinic days</th><th>Upcoming</th><th>Seen</th><th>Status</th><th></th></tr></thead><tbody data-doctors></tbody></table></div></div>
+      </section>
+      <section class="panel" data-panel="patients" hidden>
+        <div class="page-top"><div><h1>Patients</h1><p data-pt-sub></p></div></div>
+        <div class="sheet-box"><div class="toolbar"><label class="visually-hidden" for="ad-pt-search">Search patients</label><input class="search" id="ad-pt-search" type="search" placeholder="Search by name or ID"></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Sex</th><th>Age</th><th>Mobile</th><th>Visits</th><th>Registered</th></tr></thead><tbody data-patients></tbody></table></div></div>
+      </section>
+      <section class="panel" data-panel="settings" hidden>
+        <div class="page-top"><div><h1>Data and log</h1><p>Demo tools and a record of what happened in the portal.</p></div></div>
+        <div class="tools">
+          <div class="tool"><h2>Sample data</h2><p>Add 40 made-up patients with past visits and upcoming bookings, so the charts have something to show.</p><button class="btn btn--primary" type="button" data-sample>Add sample data</button></div>
+          <div class="tool"><h2>Start over</h2><p>Delete every patient and appointment saved in this browser. Doctors go back to the original seven.</p><button class="btn btn--danger" type="button" data-reset>Delete all data</button></div>
+        </div>
+        <div class="sheet-box"><div class="toolbar"><h2 style="font-size:1.15rem">Activity log</h2></div><ul class="log" data-log></ul></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer" data-footer></footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="../demo.js" data-demo="healthwell"></script>
+</body>
+</html>

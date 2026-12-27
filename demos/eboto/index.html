@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Sign in · eBoto</title>
+  <meta name="description" content="eBoto, a student e-voting system: register, sign in and cast your ballot.">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth__side">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>e<b>Boto</b></span></a>
+      <div class="auth__pitch">
+        <h1>Vote in minutes, from any device.</h1>
+        <p>eBoto is a simple online ballot. Register once, sign in with your precinct number and MPIN, and see the count update as votes come in.</p>
+        <ol class="auth__steps">
+          <li>Register with your name and precinct number</li>
+          <li>Pick your President, Vice President and up to 12 Senators</li>
+          <li>Review, submit, and keep your receipt code</li>
+        </ol>
+      </div>
+      <p class="auth__note">A student project. Not an official election system; every candidate is made up.</p>
+    </aside>
+
+    <main class="auth__main" id="main">
+      <div class="auth__panel card">
+        <div class="tabs" role="tablist" aria-label="Sign in or register">
+          <button type="button" role="tab" id="tab-login" aria-controls="login" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="tab-register" aria-controls="register" aria-selected="false" tabindex="-1">Register</button>
+          <button type="button" role="tab" id="tab-admin" aria-controls="admin" aria-selected="false" tabindex="-1">Admin</button>
+        </div>
+
+        <form id="login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h2>Welcome back</h2>
+          <p>Sign in to cast or check your vote.</p>
+          <div class="field"><label for="l-name">Full name</label><input id="l-name" autocomplete="name" required></div>
+          <div class="grid-2">
+            <div class="field"><label for="l-precinct">Precinct no.</label><input id="l-precinct" placeholder="0123A" autocapitalize="characters" required></div>
+            <div class="field"><label for="l-pin">MPIN</label><input id="l-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="4 digits" required></div>
+          </div>
+          <p class="form-msg" role="alert"></p>
+          <button class="btn btn--primary" type="submit">Sign in</button>
+        </form>
+
+        <form id="register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <h2>Register to vote</h2>
+          <p>You must be at least 18 years old.</p>
+          <div class="field"><label for="r-name">Full name</label><input id="r-name" autocomplete="name" required></div>
+          <div class="grid-2">
+            <div class="field"><label for="r-birthday">Birthday</label><input id="r-birthday" type="date" required></div>
+            <div class="field"><label for="r-sex">Sex</label>
+              <select id="r-sex" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="r-precinct">Precinct no.</label><input id="r-precinct" placeholder="0123A" autocapitalize="characters" required><span class="field__hint">4 digits and a letter</span></div>
+            <div class="field"><label for="r-phone">Mobile number</label><input id="r-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" autocomplete="tel" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="r-pin">MPIN</label><input id="r-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="4 digits" required></div>
+            <div class="field"><label for="r-pin2">Repeat MPIN</label><input id="r-pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required></div>
+          </div>
+          <p class="form-msg" role="alert"></p>
+          <button class="btn btn--primary" type="submit">Create account</button>
+        </form>
+
+        <form id="admin" role="tabpanel" aria-labelledby="tab-admin" novalidate hidden>
+          <h2>Admin sign in</h2>
+          <p>Manage the election, voters and results.</p>
+          <div class="field"><label for="a-user">Username</label><input id="a-user" autocomplete="username" required></div>
+          <div class="field"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" required></div>
+          <p class="demo-box">Demo account: <code>admin</code> / <code>eboto-demo</code></p>
+          <p class="form-msg" role="alert"></p>
+          <button class="btn btn--primary" type="submit">Sign in as admin</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="../demo.js" data-demo="eboto"></script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+/* ==========================================================================
+   VALENTIQUE glass theme
+   Loaded after styles.css on every page. It only overrides; delete this file
+   (and its <link>) to go back to the old navy-and-gold look.
+
+   Palette (neutral stone):
+     --stone   #E9E5DF  page background
+     --ink     #2B2725  headings, dark buttons, logo bag
+     --body    #4E4741  body text        (8.3:1 on stone)
+     --muted   #625950  secondary text   (5.6:1 on stone)
+     --bronze  #8A6A3E  accent, logo handle (4.6:1 on stone)
+     --cream   #E9DCC6  logo monogram, text on dark
+   Fonts: Cormorant Garamond (headings, logo), Jost (everything else).
+   ========================================================================== */
+
+:root {
+    --stone: #E9E5DF;
+    --ink: #2B2725;
+    --body: #4E4741;
+    --muted: #625950;
+    --bronze: #8A6A3E;
+    --cream: #E9DCC6;
+
+    /* the old variables, remapped so every existing rule turns neutral */
+    --primary-color: #2B2725;
+    --secondary-color: #4A423B;
+    --accent-color: #B89A6E;
+    --accent-dark: #8A6A3E;
+    --dark-color: #2B2725;
+    --light-color: #E9E5DF;
+    --text-color: #4E4741;
+    --border-color: rgba(43, 39, 37, 0.12);
+
+    /* glass */
+    --glass: rgba(255, 255, 255, 0.52);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --glass-edge: rgba(255, 255, 255, 0.75);
+    --glass-blur: blur(18px) saturate(140%);
+    --glass-shadow: 0 10px 34px rgba(43, 39, 37, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Jost', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Page background: stone with soft, blurred colour fields ---------- */
+body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    color: var(--body);
+    background: var(--stone);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: -10vmax;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(38vmax 38vmax at 12% 18%, rgba(214, 196, 170, 0.75), transparent 70%),
+        radial-gradient(34vmax 34vmax at 88% 12%, rgba(201, 206, 196, 0.7), transparent 70%),
+        radial-gradient(42vmax 42vmax at 78% 82%, rgba(222, 208, 196, 0.8), transparent 70%),
+        radial-gradient(30vmax 30vmax at 18% 88%, rgba(205, 199, 190, 0.7), transparent 70%);
+    filter: blur(20px);
+}
+
+/* Glass needs something behind it: let the page background show through */
+.featured-categories, .about, .why-choose, .shop, .contact, .about-main,
+.what-drives-us, .contact-main, .faq-section, .checkout-section,
+.receipt-section, .map-section {
+    background: transparent;
+}
+
+/* ---------- Type ---------- */
+h1, h2, h3,
+.hero-title, .section-title, .page-hero-title, .shop-hero h1,
+.popup-title, .checkout-title, .checkout-card-title {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: 0;
+}
+
+h1, h2, .hero-title, .section-title, .page-hero-title, .shop-hero h1 { font-weight: 600; }
+h3 { font-weight: 700; }
+h3, h4 { line-height: 1.25; }
+
+.section-title { font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1.1; }
+.section-title::after { background: var(--bronze); }
+
+/* No shouting: buttons and labels in sentence case */
+.cta-button, .filter-btn, .add-to-cart, .popup-add-to-cart, .popup-buy-now,
+.checkout-button, .place-order-btn, .submit-button, .apply-voucher-btn,
+.btn-primary, .btn-secondary, .print-btn, .home-btn, .remove-item,
+.product-badge, .popup-badge, .product-category, .popup-category,
+.form-group label, .cart-header h2, .cart-total, .footer h4, .footer-heading {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+
+.product-category, .popup-category { color: var(--bronze); font-weight: 500; font-size: 0.9rem; }
+
+/* ---------- Icons (Lucide) ---------- */
+.icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.14em;
+    stroke-width: 1.75;
+}
+
+/* ---------- Glass surfaces ---------- */
+.navbar,
+.category-card, .feature-card, .product-card, .drive-card, .info-card,
+.faq-item, .contact-form, .checkout-card, .order-summary, .receipt-card,
+.checkout-empty, .receipt-missing, .filter-btn, .about-main .stats > *,
+.info-item, .payment-card {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+}
+
+.category-card, .feature-card, .product-card, .drive-card, .info-card,
+.contact-form, .checkout-card, .order-summary, .receipt-card {
+    border-radius: var(--radius-lg);
+}
+
+.faq-item, .info-item, .payment-card { border-radius: var(--radius-md); }
+
+.product-info { background: transparent; }
+
+.product-card:hover, .category-card:hover, .feature-card:hover, .drive-card:hover {
+    background: var(--glass-strong);
+    box-shadow: 0 18px 44px rgba(43, 39, 37, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* product photos sit on a soft white plate, not a dark gradient */
+.product-image, .popup-image, .cart-item-image, .summary-item-image {
+    background: rgba(255, 255, 255, 0.85);
+}
+.product-image { border-radius: calc(var(--radius-lg) - 6px); margin: 6px 6px 0; }
+
+/* ---------- Navigation ---------- */
+.navbar {
+    background: rgba(246, 243, 239, 0.6);
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: 0 4px 24px rgba(43, 39, 37, 0.06);
+}
+.navbar.scrolled { background: rgba(246, 243, 239, 0.82); }
+
+.nav-wrapper { padding: 0.8rem 0; }
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+}
+.logo img { width: clamp(30px, 4vw, 38px); height: auto; display: block; }
+
+.nav-menu a { color: var(--body); font-weight: 500; }
+.nav-menu a:hover, .nav-menu a.active, .nav-menu a[aria-current="page"] { color: var(--ink); }
+.nav-menu a::after { background: var(--bronze); }
+
+.nav-right { gap: 0.75rem; }
+
+.cart-button {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-edge);
+    box-shadow: 0 4px 16px rgba(43, 39, 37, 0.1);
+    font-size: 1.3rem;
+}
+.cart-button:hover { background: #fff; box-shadow: 0 8px 22px rgba(43, 39, 37, 0.14); }
+
+.cart-count {
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--bronze);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    line-height: 1;
+    box-shadow: 0 0 0 2px var(--stone);
+}
+.cart-count[hidden] { display: none; }
+.cart-count.bump { animation: badge-pop 0.35s ease; }
+@keyframes badge-pop { 50% { transform: scale(1.3); } }
+
+.hamburger {
+    background: none;
+    border: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 1.6rem;
+    align-items: center;
+    justify-content: center;
+}
+.hamburger:hover { background: var(--glass); }
+
+@media (max-width: 768px) {
+    .nav-menu {
+        top: 70px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        border-radius: var(--radius-lg);
+        background: rgba(248, 246, 242, 0.97); /* nested inside the blurred navbar, so it cannot blur the page itself */
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-edge);
+        box-shadow: 0 18px 40px rgba(43, 39, 37, 0.14);
+        transform: translateY(-12px);
+        opacity: 0;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    .nav-menu.active { left: 12px; transform: none; opacity: 1; }
+}
+
+/* ---------- Hero sections: light, text on stone ---------- */
+.hero, .shop-hero, .about-hero, .contact-hero {
+    background: transparent;
+}
+.hero-background { display: none; }
+
+.hero-content, .hero-title, .hero-subtitle,
+.shop-hero h1, .shop-hero p, .page-hero-title, .page-hero-subtitle {
+    color: var(--ink);
+}
+.hero-subtitle, .shop-hero p, .page-hero-subtitle { color: var(--muted); }
+
+.hero-inner .hero-title {
+    font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+    line-height: 1.02;
+    font-weight: 600;
+}
+.hero-inner .hero-subtitle { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+
+.shop-hero, .about-hero, .contact-hero { padding-top: 140px; padding-bottom: 40px; }
+.shop-hero h1, .page-hero-title { font-size: clamp(2.6rem, 6vw, 4.2rem); text-transform: none; letter-spacing: 0; }
+
+.hero-photo {
+    padding: 10px;
+    border-radius: 30px;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    box-shadow: 0 24px 60px rgba(43, 39, 37, 0.16);
+}
+.hero-photo img { border-radius: 22px; }
+
+/* ---------- Buttons ---------- */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 2rem;
+    font-weight: 500;
+    font-size: 1.02rem;
+    box-shadow: none;
+}
+.cta-button.primary { background: var(--ink); color: #fff; }
+.cta-button.primary:hover { background: #3E3833; }
+.cta-button.secondary {
+    background: var(--glass-strong);
+    color: var(--ink);
+    border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+.cta-button.secondary:hover { background: #fff; }
+.cta-button:hover { box-shadow: 0 10px 24px rgba(43, 39, 37, 0.16); }
+
+.add-to-cart, .popup-add-to-cart, .submit-button, .btn-primary, .checkout-button,
+.place-order-btn, .apply-voucher-btn, .print-btn {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    box-shadow: none;
+}
+.add-to-cart:hover, .popup-add-to-cart:hover, .submit-button:hover, .btn-primary:hover,
+.checkout-button:hover, .place-order-btn:hover, .apply-voucher-btn:hover, .print-btn:hover {
+    background: #3E3833;
+    box-shadow: 0 8px 20px rgba(43, 39, 37, 0.18);
+}
+.add-to-cart.added { background: var(--success-color); }
+
+.popup-buy-now, .btn-secondary, .home-btn {
+    background: var(--glass-strong);
+    color: var(--ink);
+    border: 1px solid rgba(43, 39, 37, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.filter-btn { color: var(--body); font-weight: 500; }
+.filter-btn:hover { background: var(--glass-strong); color: var(--ink); border-color: var(--glass-edge); }
+.filter-btn.active, .filter-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+}
+
+.product-price, .popup-price { color: var(--ink); font-family: var(--font-body); font-weight: 600; }
+
+.product-badge, .popup-badge { border-radius: 999px; font-weight: 500; }
+
+/* ---------- Icon tiles (features, values, contact cards, payment) ---------- */
+.feature-icon, .drive-icon, .info-icon, .payment-icon, .category-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(52px, 7vw, 64px);
+    height: clamp(52px, 7vw, 64px);
+    margin-inline: auto;
+    border-radius: 18px;
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    color: var(--bronze);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--glass-edge);
+    box-shadow: 0 6px 18px rgba(43, 39, 37, 0.08);
+}
+.info-icon, .payment-icon { margin-inline: 0; }
+
+/* ---------- Cart drawer ---------- */
+.cart-sidebar {
+    background: rgba(246, 243, 239, 0.86);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-left: 1px solid var(--glass-edge);
+}
+.cart-header { background: transparent; color: var(--ink); border-bottom: 1px solid var(--border-color); }
+.cart-header h2 { color: var(--ink); font-family: var(--font-display); font-size: 1.7rem; }
+.close-cart {
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 1.3rem;
+}
+.close-cart:hover { background: #fff; }
+.cart-items, .cart-footer { background: transparent; }
+.cart-item {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-md);
+}
+.cart-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    font-size: 2.4rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.7);
+    opacity: 1;
+}
+.quantity-btn, .qty-btn {
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.95rem;
+}
+.remove-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.total-price { color: var(--ink); }
+
+/* ---------- Pop-up and success dialogs ---------- */
+.popup-content, .success-popup {
+    background: rgba(250, 248, 245, 0.9);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    border-radius: 28px;
+}
+.popup-overlay, .cart-overlay { background: rgba(43, 39, 37, 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.popup-close { display: grid; place-items: center; font-size: 1.3rem; color: var(--ink); }
+.specs-grid .spec-item, .quantity-selector, .order-details-box, .receipt-summary,
+.receipt-table th { background: rgba(255, 255, 255, 0.6); }
+.success-icon {
+    display: grid;
+    place-items: center;
+    font-size: 2.6rem;
+    background: var(--success-color);
+}
+
+/* ---------- Forms ---------- */
+.form-group input, .form-group textarea, .form-group select,
+.voucher-input, .contact-form input, .contact-form textarea, .contact-form select {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(43, 39, 37, 0.16);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    color: var(--ink);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    background: #fff;
+    border-color: var(--bronze);
+    box-shadow: 0 0 0 3px rgba(138, 106, 62, 0.18);
+}
+.step-number { background: var(--ink); }
+.payment-option input[type="radio"]:checked + .payment-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--bronze);
+}
+
+/* ---------- Banners ---------- */
+.about-banner, .cta-banner, .map-placeholder {
+    background: var(--ink);
+    color: var(--cream);
+}
+.about-banner h2, .cta-banner h2, .banner-content h2, .cta-content h2 { color: #fff; }
+.about-banner p, .cta-banner p { color: var(--cream); }
+.about-banner .cta-button.primary, .cta-banner .cta-button.primary { background: var(--cream); color: var(--ink); }
+.about-banner .cta-button.secondary, .cta-banner .cta-button.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: #D9D2C8; }
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--cream);
+}
+.footer-logo img {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--cream);
+}
+.footer a { color: #D9D2C8; }
+.footer a:hover { color: #fff; }
+.footer-heading { color: var(--cream); font-family: var(--font-display); font-size: 1.3rem; }
+
+/* ---------- Focus ---------- */
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+
+/* ---------- Toast ---------- */
+.notification, .toast {
+    background: rgba(43, 39, 37, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+}
+
+/* ---------- Browsers without backdrop-filter: use solid panels ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .navbar, .category-card, .feature-card, .product-card, .drive-card, .info-card,
+    .faq-item, .contact-form, .checkout-card, .order-summary, .receipt-card,
+    .cart-sidebar, .popup-content, .success-popup, .nav-menu {
+        background: #F6F3EF;
+    }
+}
+
+/* ---------- Print: plain white ---------- */
+@media print {
+    body::before { display: none; }
+    body { background: #fff; }
+}
+
+/* ---------- Readable accent text on light glass (light gold was ~2.5:1) ---------- */
+.category-card p, .cart-item-price, .info-card a, .summary-item-price,
+.popup-features li::before, .drive-features li::before, .payment-checkmark {
+    color: var(--bronze);
+}
+.total-price { color: var(--ink); }
+.footer-section h4 { color: var(--cream); }
+.footer-section ul li a:hover, .social-link:hover { color: #fff; }
+
+/* Remove: quiet text button instead of a red block */
+.remove-item {
+    background: none;
+    color: var(--muted);
+    padding: 0.3rem 0.1rem;
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+.remove-item:hover { background: none; color: var(--sale-color); transform: none; }
+
+.popup-close {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(43, 39, 37, 0.12);
+    color: var(--ink);
+}
+.popup-close:hover { background: #fff; color: var(--ink); }
+
+/* Buttons and fields use the site font, not the browser default */
+button, input, select, textarea { font-family: inherit; }
+
+.receipt-message {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-edge);
+    border-left: 3px solid var(--bronze);
+}
+.receipt-message p { color: var(--body); display: flex; align-items: center; gap: 0.5rem; }
+.receipt-message .icon { color: var(--bronze); }
+
+/* ==========================================================================
+   Stronger glass (v2)
+   Glass only reads as glass when there is something to blur behind it, so
+   the page now has clear, soft-edged neutral shapes (mocha, sand, sage-grey,
+   taupe) and the panels are clearer, with a light edge and a top sheen.
+   ========================================================================== */
+:root {
+    --glass: linear-gradient(140deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%);
+    --glass-strong: rgba(255, 255, 255, 0.7);
+    --glass-edge: rgba(255, 255, 255, 0.65);
+    --glass-blur: blur(22px) saturate(150%);
+    --glass-shadow:
+        0 12px 40px rgba(43, 39, 37, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+body { background: #E4DED6; }
+
+body::before {
+    inset: 0;
+    filter: none;
+    background:
+        radial-gradient(circle at 8% 14%,  rgba(184, 156, 126, 0.95) 0, rgba(184, 156, 126, 0.95) 9vmax, transparent 17vmax),
+        radial-gradient(circle at 92% 22%, rgba(159, 167, 151, 0.9) 0, rgba(159, 167, 151, 0.9) 7vmax, transparent 14vmax),
+        radial-gradient(circle at 70% 80%, rgba(201, 180, 151, 0.95) 0, rgba(201, 180, 151, 0.95) 10vmax, transparent 19vmax),
+        radial-gradient(circle at 16% 86%, rgba(167, 154, 140, 0.85) 0, rgba(167, 154, 140, 0.85) 6vmax, transparent 13vmax),
+        radial-gradient(circle at 48% 42%, rgba(216, 203, 185, 0.9) 0, rgba(216, 203, 185, 0.9) 5vmax, transparent 11vmax),
+        #E4DED6;
+}
+
+/* every glass panel: clear gradient fill + strong blur + bright edge */
+.navbar,
+.category-card, .feature-card, .product-card, .drive-card, .info-card,
+.faq-item, .contact-form, .checkout-card, .order-summary, .receipt-card,
+.checkout-empty, .receipt-missing, .filter-btn, .info-item, .payment-card,
+.hero-photo {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+}
+.navbar { background: rgba(255, 255, 255, 0.32); border-width: 0 0 1px; }
+.navbar.scrolled { background: rgba(255, 255, 255, 0.5); }
+
+.product-card:hover, .category-card:hover, .feature-card:hover, .drive-card:hover {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.35) 100%);
+}
+
+/* cart, menu and dialogs: frosted, a bit more solid for reading */
+.cart-sidebar, .popup-content, .success-popup {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+}
+.cart-item { background: rgba(255, 255, 255, 0.55); }
+
+/* ---------- Bag photos always on pure white ---------- */
+.product-image, .category-photo, .popup-image, .cart-item-image, .summary-item-image {
+    background: #fff;
+}
+.category-card .category-photo {
+    margin: 8px 8px 0;
+    border-radius: calc(var(--radius-lg) - 8px);
+    overflow: hidden;
+}
+.product-image { margin: 8px 8px 0; border-radius: calc(var(--radius-lg) - 8px); }
+.popup-image { border-radius: 18px; }
+
+/* text inside clear glass needs to stay readable */
+.product-description, .feature-card p, .drive-card p, .info-card p { color: var(--body); }
+
+/* ==========================================================================
+   Order-placed pop-up (checkout)
+   Its inner boxes share class names with the checkout page (.order-summary,
+   .popup-actions), so everything here is scoped to .success-popup.
+   ========================================================================== */
+.success-popup-overlay {
+    background: rgba(43, 39, 37, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    padding: 1.25rem;
+}
+.success-popup {
+    max-width: 560px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: rgba(250, 248, 245, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(43, 39, 37, 0.35);
+    text-align: center;
+    /* scrolls when needed, but with no visible scroll bar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.success-popup::-webkit-scrollbar { display: none; }
+
+.success-popup .success-icon { width: 72px; height: 72px; margin: 0 auto 1rem; font-size: 2rem; }
+.success-popup h1 { font-size: clamp(1.8rem, 4vw, 2.2rem); margin-bottom: 0.35rem; }
+.success-popup .success-subtitle { color: var(--muted); margin-bottom: 1.25rem; }
+.success-popup .demo-note { margin: 0 0 1.25rem; text-align: left; border-radius: 14px; }
+
+.success-popup .order-details-box {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    text-align: left;
+}
+.success-popup .order-number {
+    margin: 0;
+    padding: 1.1rem;
+    background: #fff;
+    border: 1.5px dashed var(--bronze);
+    border-radius: 16px;
+    text-align: center;
+}
+.success-popup .order-number strong { color: var(--muted); font-weight: 500; }
+.success-popup .order-num { font-size: clamp(1.15rem, 3.4vw, 1.45rem); letter-spacing: 0.04em; color: var(--ink); }
+
+/* one white card for items + totals, one for payment + delivery note */
+.success-popup .order-items,
+.success-popup .order-summary,
+.success-popup .payment-method,
+.success-popup .order-note {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid rgba(43, 39, 37, 0.08);
+    border-radius: 16px;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.success-popup .order-items h3 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+.success-popup .popup-order-item { gap: 1rem; padding: 0.6rem 0; border: 0; }
+.success-popup .popup-order-item span:last-child { white-space: nowrap; color: var(--ink); }
+
+.success-popup .summary-line { padding: 0.45rem 0; }
+.success-popup .total-line {
+    margin-top: 0.4rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(43, 39, 37, 0.1);
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+.success-popup .free-text { color: var(--success-color); font-weight: 600; }
+
+.success-popup .payment-method { text-align: left; }
+.success-popup .order-note {
+    text-align: left;
+    color: var(--body);
+    background: rgba(255, 255, 255, 0.7);
+    border-left: 3px solid var(--bronze);
+}
+.success-popup .order-note p { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0.2rem 0; }
+.success-popup .order-note .icon { color: var(--bronze); margin-top: 0.2em; }
+
+.success-popup .popup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+.success-popup .btn-primary,
+.success-popup .btn-secondary {
+    padding: 0.9rem 1rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+}
+.success-popup .btn-primary { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.success-popup .btn-primary:hover { background: #3E3833; }
+.success-popup .btn-secondary { background: #fff; color: var(--ink); border: 1px solid rgba(43, 39, 37, 0.2); }
+.success-popup .btn-secondary:hover { border-color: var(--ink); }
+
+@media (max-width: 420px) {
+    .success-popup .popup-actions { grid-template-columns: 1fr; }
+}
+.success-popup .order-note p, .success-popup .order-note p * { color: var(--body); }
+.success-popup .order-note .icon { color: var(--bronze); }
+
+.print-btn[hidden] { display: none !important; }

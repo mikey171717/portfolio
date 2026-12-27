@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALENTIQUE - Premium Bags Collection</title>
+    <meta name="claude:search" content="An online bag shop for a small brand called VALENTIQUE. Shoppers browse handbags, totes, crossbody and shoulder bags, add them to a cart and check out with cash on delivery. Neutral stone background with frosted-glass cards and a serif logo. Also known as an e-commerce storefront or fashion accessories store.">
+    <meta name="description" content="VALENTIQUE: handbags, tote bags, crossbody and shoulder bags with free shipping and cash on delivery in the Philippines.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="VALENTIQUE, home"><img src="images/logo-mark.svg" alt="" width="38" height="38"><span>VALENTIQUE</span></a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" class="cart-button" id="cartButton" aria-label="Open cart" aria-expanded="false" aria-controls="cartSidebar">
+                        <i data-icon="shopping-bag"></i>
+                        <span class="cart-count" id="cartCount" aria-hidden="true" hidden>0</span>
+                    </button>
+                    <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i data-icon="menu"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h2 id="cartTitle">Shopping Cart</h2>
+            <button type="button" class="close-cart" id="closeCart" aria-label="Close cart"><i data-icon="x"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon"><i data-icon="shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">₱0.00</span>
+            </div>
+            <button type="button" class="checkout-button" id="checkoutButton">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <main id="main">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background" aria-hidden="true"></div>
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="line">Premium Bags</span>
+                    <span class="line">For Every Occasion</span>
+                </h1>
+                <p class="hero-subtitle">Handbags, totes, crossbody and shoulder bags, with free shipping and cash on delivery.</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="cta-button primary">Shop Now</a>
+                    <a href="about.html" class="cta-button secondary">Our Story</a>
+                </div>
+            </div>
+            <figure class="hero-photo">
+                <img src="images/girlwithbag.png" width="600" height="400"
+                     alt="Smiling woman walking down a city street carrying a beige structured tote bag">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="featured-categories">
+        <div class="container">
+            <h2 class="section-title">Shop By Category</h2>
+            <div class="categories-grid">
+                <a href="shop.html#handbag" class="category-card">
+                    <div class="category-photo"><img src="images/handbag1.jpg" alt="" loading="lazy" width="480" height="480"></div>
+                    <h3>Handbags</h3>
+                    <p>5 styles</p>
+                </a>
+                <a href="shop.html#totebag" class="category-card">
+                    <div class="category-photo"><img src="images/tote4.jpg" alt="" loading="lazy" width="480" height="480"></div>
+                    <h3>Tote Bags</h3>
+                    <p>6 styles</p>
+                </a>
+                <a href="shop.html#crossbag" class="category-card">
+                    <div class="category-photo"><img src="images/crossbag1.jpg" alt="" loading="lazy" width="480" height="480"></div>
+                    <h3>Crossbody Bags</h3>
+                    <p>2 styles</p>
+                </a>
+                <a href="shop.html#shoulderbag" class="category-card">
+                    <div class="category-photo"><img src="images/shoulder1.jpg" alt="" loading="lazy" width="480" height="480"></div>
+                    <h3>Shoulder Bags</h3>
+                    <p>3 styles</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose VALENTIQUE</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-icon="sparkles"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>All our bags are made from high-quality materials built to last.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-icon="truck"></i></div>
+                    <h3>Free Shipping</h3>
+                    <p>Free shipping on every order, anywhere in the Philippines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-icon="rotate-ccw"></i></div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy for your peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-icon="banknote"></i></div>
+                    <h3>Cash on Delivery</h3>
+                    <p>Pay only when your bag arrives at your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Find Your Perfect Bag?</h2>
+                <p>Explore our collection and discover quality that lasts</p>
+                <a href="shop.html" class="cta-button primary">Browse Collection</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><img src="images/logo-mark.svg" alt="" width="34" height="34"><span>VALENTIQUE</span></div>
+                    <p>Your premium destination for quality bags.</p>
+                    <p class="footer-contact">
+                        <span data-store="location"></span>
+                        <a data-store="email" href="#"></a>
+                        <a data-store="phone" href="#"></a>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Categories</h2>
+                    <ul>
+                        <li><a href="shop.html#handbag">Handbags</a></li>
+                        <li><a href="shop.html#totebag">Tote Bags</a></li>
+                        <li><a href="shop.html#crossbag">Crossbody Bags</a></li>
+                        <li><a href="shop.html#shoulderbag">Shoulder Bags</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Follow Us</h2>
+                    <div class="social-links" data-social-links></div>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span data-year>2026</span> VALENTIQUE. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="icons.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  <script src="../demo.js" data-demo="valentique"></script>
+</body>
+</html>

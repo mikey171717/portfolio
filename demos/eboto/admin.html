@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Admin · eBoto</title>
+</head>
+<body>
+  <div class="admin">
+    <nav class="side" aria-label="Admin">
+      <a class="brand" href="admin.html"><img src="assets/logo.svg" alt="" width="34" height="34"><span>e<b>Boto</b></span></a>
+      <p class="side__label">Admin</p>
+      <button type="button" data-tab="overview" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overview</button>
+      <button type="button" data-tab="control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Election</button>
+      <button type="button" data-tab="voters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/></svg>Voters</button>
+      <button type="button" data-tab="candidates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-1.8 2-2.5 3.5-2.5s2.7.7 3.5 2.5M15 10h3M15 14h3"/></svg>Candidates</button>
+      <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12h6M9 15.5h4"/></svg>Activity log</button>
+      <div class="side__bottom">
+        <a class="side__link" href="results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>Public results</a>
+        <button type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Log out</button>
+      </div>
+    </nav>
+
+    <main class="admin__main" id="main">
+      <div class="admin__top"><div><h1 data-title>Overview</h1><p data-clock></p></div><span data-pill></span></div>
+
+      <section class="panel" id="overview">
+        <div class="stats" data-stats></div>
+        <div class="charts">
+          <div class="chart-card card"><h2>President</h2><div class="chart-box"><canvas id="c-president" role="img" aria-label="Votes for President"></canvas></div></div>
+          <div class="chart-card card"><h2>Vice President</h2><div class="chart-box"><canvas id="c-vice" role="img" aria-label="Votes for Vice President"></canvas></div></div>
+          <div class="chart-card chart-card--wide card"><h2>Senators</h2><div class="chart-box"><canvas id="c-senator" role="img" aria-label="Votes for Senators"></canvas></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="control" hidden>
+        <div class="control card">
+          <h2>Voting</h2>
+          <div class="control__row" data-state></div>
+          <div class="control__row">
+            <label class="field" style="min-width:200px"><span style="font-weight:700;font-size:.88rem">Keep voting open for</span>
+              <select id="hours"><option value="1">1 hour</option><option value="8">8 hours</option><option value="24">1 day</option><option value="72" selected>3 days</option><option value="0">No closing time</option></select></label>
+            <button class="btn btn--primary" type="button" data-open>Open voting</button>
+            <button class="btn btn--ghost" type="button" data-close>Close voting now</button>
+          </div>
+        </div>
+        <div class="control card">
+          <h2>Demo data</h2>
+          <p>Fill the system with 150 made-up voters and their ballots to see how the results look with real numbers.</p>
+          <div class="control__row"><button class="btn btn--ghost" type="button" data-sample>Add 150 sample voters</button></div>
+        </div>
+        <div class="control card">
+          <h2>Reset</h2>
+          <p>Delete every ballot so the count starts from zero. Voters stay registered but can vote again.</p>
+          <div class="control__row"><button class="btn btn--danger" type="button" data-reset-votes>Delete all ballots</button><button class="btn btn--ghost" type="button" data-reset-all>Delete everything</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="voters" hidden>
+        <div class="card">
+          <div class="toolbar"><input class="search" type="search" placeholder="Search by name or precinct" aria-label="Search voters" data-search>
+            <select class="search" style="max-width:180px" aria-label="Filter voters" data-filter><option value="all">All voters</option><option value="yes">Voted</option><option value="no">Not voted</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Name</th><th>Precinct</th><th>Registered</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody data-rows></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="panel" id="candidates" hidden><div data-cands></div></section>
+
+      <section class="panel" id="log" hidden><div class="card"><ul class="log" data-log></ul></div></section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="../demo.js" data-demo="eboto"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,60&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Check in · HealthWell Medical Center</title>
+  <meta name="description" content="HealthWell patient portal: book appointments, read your visit notes, and run the clinic schedule.">
+</head>
+<body>
+  <header class="kiosk-top">
+    <div class="wrap kiosk-top__in">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="48" height="48"><span>HealthWell<small>Medical Center</small></span></a>
+      <p class="hours">Clinics open Monday to Saturday, 9 AM to 5 PM</p>
+    </div>
+  </header>
+
+  <main class="wrap kiosk" id="main">
+    <div class="kiosk__head">
+      <h1>Good day. Who's checking in?</h1>
+      <p>Choose one to continue. Patients can book a visit and read their doctor's notes after each check-up.</p>
+    </div>
+
+    <fieldset class="roles">
+      <legend class="visually-hidden">Who is signing in</legend>
+      <label class="role"><input type="radio" name="role" value="patient" checked>
+        <span class="role__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c.8-4 3.6-6.5 7-6.5s6.2 2.5 7 6.5"/></svg></span>
+        <span><b>Patient</b><span>Book a visit and see your records</span></span></label>
+      <label class="role"><input type="radio" name="role" value="doctor">
+        <span class="role__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M6 3H4.5M14 3h1.5M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>
+        <span><b>Doctor</b><span>Open your schedule and write notes</span></span></label>
+      <label class="role"><input type="radio" name="role" value="admin">
+        <span class="role__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg></span>
+        <span><b>Clinic staff</b><span>Manage doctors and bookings</span></span></label>
+    </fieldset>
+
+    <section class="sheet" data-for="patient" aria-label="Patient">
+      <div class="sheet__grid" id="patient-home">
+        <form id="patient-login" novalidate>
+          <h2>Welcome back</h2>
+          <p>Sign in with the patient ID on your HealthWell card.</p>
+          <div class="field"><label for="pl-id">Patient ID</label><input id="pl-id" placeholder="HW-26-0001" autocapitalize="characters" autocomplete="username" required></div>
+          <div class="field"><label for="pl-pin">PIN</label><input id="pl-pin" type="password" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="current-password" required></div>
+          <p class="form-msg" role="alert"></p>
+          <div><button class="btn btn--primary" type="submit">Sign in</button></div>
+        </form>
+        <aside class="sheet__aside">
+          <h2>First visit?</h2>
+          <p>Register once and you'll get a patient ID. It takes about a minute.</p>
+          <ul><li>Your full name and birthday</li><li>A mobile number</li><li>A 6-digit PIN you'll remember</li></ul>
+          <button class="btn btn--line" type="button" data-show="patient-register">Register as a new patient</button>
+        </aside>
+      </div>
+
+      <form id="patient-register" class="sheet__wide" novalidate hidden>
+        <h2>Register as a new patient</h2>
+        <p>We'll give you a patient ID to sign in with.</p>
+        <div class="field"><label for="pr-name">Full name</label><input id="pr-name" autocomplete="name" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="pr-bday">Birthday</label><input id="pr-bday" type="date" required></div>
+          <div class="field"><label for="pr-sex">Sex</label><select id="pr-sex" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="pr-phone">Mobile number</label><input id="pr-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" autocomplete="tel" required></div>
+          <div class="field"><label for="pr-email">Email <span class="field__hint">(optional)</span></label><input id="pr-email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="pr-pin">PIN</label><input id="pr-pin" type="password" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="new-password" required></div>
+          <div class="field"><label for="pr-pin2">Repeat PIN</label><input id="pr-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></div>
+        </div>
+        <p class="form-msg" role="alert"></p>
+        <div><button class="btn btn--primary" type="submit">Create my patient ID</button></div>
+        <p class="switch">Already registered? <button type="button" data-show="patient-home">Sign in</button></p>
+      </form>
+
+      <div id="patient-done" class="sheet__wide" hidden tabindex="-1">
+        <h2>You're registered</h2>
+        <p style="color:var(--muted);margin:6px 0 16px">Write down your patient ID. You'll need it with your PIN to sign in.</p>
+        <div class="id-card">Your patient ID<strong data-new-id></strong></div>
+        <a class="btn btn--primary" href="patient.html" style="margin-top:18px">Go to my health page</a>
+      </div>
+    </section>
+
+    <section class="sheet" data-for="doctor" aria-label="Doctor" hidden>
+      <div class="sheet__grid" id="doctor-home">
+        <form id="doctor-login" novalidate>
+          <h2>Doctor sign in</h2>
+          <p>Open today's schedule and write visit notes.</p>
+          <div class="field"><label for="dl-id">Doctor ID</label><input id="dl-id" placeholder="D-1001" autocapitalize="characters" autocomplete="username" required></div>
+          <div class="field"><label for="dl-pass">Password</label><input id="dl-pass" type="password" autocomplete="current-password" required></div>
+          <p class="demo-box">Demo account: <code>D-1006</code> / <code>doctor-demo</code></p>
+          <p class="form-msg" role="alert"></p>
+          <div><button class="btn btn--primary" type="submit">Sign in</button></div>
+        </form>
+        <aside class="sheet__aside">
+          <h2>Joining HealthWell?</h2>
+          <p>Send your details and PRC license number. Clinic staff check it before you can take patients.</p>
+          <button class="btn btn--line" type="button" data-show="doctor-apply">Apply as a doctor</button>
+        </aside>
+      </div>
+
+      <form id="doctor-apply" class="sheet__wide" novalidate hidden>
+        <h2>Apply as a doctor</h2>
+        <p>Clinic staff check your license before you can take patients.</p>
+        <div class="field"><label for="da-name">Full name</label><input id="da-name" placeholder="Dr. Juan dela Cruz" autocomplete="name" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="da-dept">Department</label><select id="da-dept" required><option value="">Choose</option></select></div>
+          <div class="field"><label for="da-license">PRC license no.</label><input id="da-license" inputmode="numeric" maxlength="7" placeholder="7 digits" required></div>
+        </div>
+        <div class="field"><label for="da-phone">Mobile number</label><input id="da-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="da-pass">Password</label><input id="da-pass" type="password" autocomplete="new-password" placeholder="8+ characters" required></div>
+          <div class="field"><label for="da-pass2">Repeat password</label><input id="da-pass2" type="password" autocomplete="new-password" required></div>
+        </div>
+        <p class="form-msg" role="alert"></p>
+        <div><button class="btn btn--primary" type="submit">Send application</button></div>
+        <p class="switch">Already approved? <button type="button" data-show="doctor-home">Sign in</button></p>
+      </form>
+
+      <div id="doctor-done" class="sheet__wide" hidden tabindex="-1">
+        <h2>Application sent</h2>
+        <p style="color:var(--muted);margin:6px 0 16px">This is your doctor ID. You can sign in once clinic staff approve you.</p>
+        <div class="id-card">Your doctor ID<strong data-new-doc></strong></div>
+        <button class="btn btn--ghost" type="button" data-show="doctor-home" style="margin-top:18px">Back to sign in</button>
+      </div>
+    </section>
+
+    <section class="sheet" data-for="admin" aria-label="Clinic staff" hidden>
+      <div class="sheet__grid">
+        <form id="admin-login" novalidate>
+          <h2>Clinic staff sign in</h2>
+          <p>Approve doctors, manage bookings and see the clinic's week.</p>
+          <div class="field"><label for="al-user">Username</label><input id="al-user" autocomplete="username" required></div>
+          <div class="field"><label for="al-pass">Password</label><input id="al-pass" type="password" autocomplete="current-password" required></div>
+          <p class="form-msg" role="alert"></p>
+          <div><button class="btn btn--primary" type="submit">Sign in</button></div>
+        </form>
+        <aside class="sheet__aside">
+          <h2>Trying the demo?</h2>
+          <p class="demo-box">Username <code>admin</code>, password <code>healthwell-demo</code></p>
+          <p>Add sample patients from <b>Data and log</b> to fill the charts.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kiosk-foot">
+    <div class="wrap kiosk-foot__in">
+      <ul class="depts" data-depts aria-label="Departments"></ul>
+      <p>A student project. Not a real hospital; every doctor is made up.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="../demo.js" data-demo="healthwell"></script>
+</body>
+</html>

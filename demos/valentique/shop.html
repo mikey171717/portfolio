@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - VALENTIQUE</title>
+    <meta name="description" content="Shop VALENTIQUE handbags, tote bags, crossbody and shoulder bags. Free shipping on every order.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="VALENTIQUE, home"><img src="images/logo-mark.svg" alt="" width="38" height="38"><span>VALENTIQUE</span></a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active" aria-current="page">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" class="cart-button" id="cartButton" aria-label="Open cart" aria-expanded="false" aria-controls="cartSidebar">
+                        <i data-icon="shopping-bag"></i>
+                        <span class="cart-count" id="cartCount" aria-hidden="true" hidden>0</span>
+                    </button>
+                    <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i data-icon="menu"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h2 id="cartTitle">Shopping Cart</h2>
+            <button type="button" class="close-cart" id="closeCart" aria-label="Close cart"><i data-icon="x"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon"><i data-icon="shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">₱0.00</span>
+            </div>
+            <button type="button" class="checkout-button" id="checkoutButton">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Product Detail Popup -->
+    <div class="product-popup" id="productPopup">
+        <div class="popup-overlay" id="popupOverlay"></div>
+        <div class="popup-content" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+            <button type="button" class="popup-close" id="popupClose" aria-label="Close product details"><i data-icon="x"></i></button>
+            <div class="popup-body">
+                <div class="popup-image-section">
+                    <div class="popup-badge" id="popupBadge"></div>
+                    <div class="popup-image" id="popupImage"></div>
+                </div>
+                <div class="popup-details-section">
+                    <div class="popup-category" id="popupCategory"></div>
+                    <h2 class="popup-title" id="popupTitle"></h2>
+                    <div class="popup-price" id="popupPrice"></div>
+                    <div class="popup-description" id="popupDescription"></div>
+                    
+                    <div class="popup-features">
+                        <h3>Key Features:</h3>
+                        <ul id="popupFeatures"></ul>
+                    </div>
+
+                    <div class="popup-specs">
+                        <h3>Specifications:</h3>
+                        <div class="specs-grid" id="popupSpecs"></div>
+                    </div>
+
+                    <div class="popup-quantity">
+                        <label for="qtyInput">Quantity:</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity"><i data-icon="minus"></i></button>
+                            <input type="number" id="qtyInput" value="1" min="1" max="10">
+                            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity"><i data-icon="plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="popup-actions">
+                        <button type="button" class="popup-add-to-cart" id="popupAddToCart"><i data-icon="shopping-bag"></i> Add to Cart</button>
+                        <button type="button" class="popup-buy-now">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+
+    <!-- Shop Hero -->
+    <section class="shop-hero">
+        <div class="container">
+            <h1>Our Collection</h1>
+            <p>Discover premium bags for every style and occasion</p>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="filter-buttons" role="group" aria-label="Filter by category">
+                <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all">All Bags</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-filter="handbag">Handbags</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-filter="totebag">Tote Bags</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-filter="crossbag">Crossbody Bags</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-filter="shoulderbag">Shoulder Bags</button>
+            </div>
+
+            <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+
+            <div class="products-grid">
+                <!-- Handbags -->
+                <div class="product-card" data-category="handbag" 
+                     data-id="1"
+                     data-name="Fleur Émeraude Embroidered Satchel – Sage"
+                     data-price="1599"
+                     data-image="images/handbag1.jpg"
+                     data-badge="Premium"
+                     data-description="A romantic expression of craftsmanship, the Fleur Émeraude Satchel blends soft sage leather with delicate floral embroidery. Finished with refined gold-tone charms and a sculpted floral accent, this piece captures timeless femininity with a couture sensibility."
+                     data-features="Intricate hand-style floral embroidery detailing|Detachable leather flower charm with gold heart accents|Structured top-handle silhouette with removable crossbody strap|Secure top zip closure with interior compartments"
+                     data-specs="Material: Smooth premium leather with polyester satin lining|Dimensions: 24cm (H) x 30cm (W) x 12cm (D)|Weight: 1.8 lbs|Strap drop: 48–55cm (adjustable)|Handle Drop: 12cm">
+                    <div class="product-badge">Premium</div>
+                    <div class="product-image">
+                        <img src="images/handbag1.jpg" alt="Fleur Émeraude Embroidered Satchel – Sage">
+                    </div>
+                    <div class="product-info">
+                        <h3>Fleur Émeraude Embroidered Satchel – Sage</h3>
+                        <p class="product-category">Handbag</p>
+                        <p class="product-description">A romantic expression of craftsmanship, the Fleur Émeraude...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱1,599.00</span>
+                            <button type="button" class="add-to-cart" 
+                                data-id="1"
+                                data-name="Fleur Émeraude Embroidered Satchel – Sage"
+                                data-price="1599"
+                                data-image="images/handbag1.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="handbag"
+                     data-id="2"
+                     data-name="Roselle Charm Mini Satchel – Dusty Rose"
+                     data-price="589"
+                     data-image="images/handbag2.jpg"
+                     data-badge="New"
+                     data-description="Playfully refined, the Roselle Charm Mini Satchel blends feminine elegance with polished gold-tone accents. Crafted in a soft dusty rose hue, it features statement hardware and a delicate charm detail that adds a couture-inspired finish to this structured silhouette."
+                     data-features="Pebbled texture exterior with structured body|Polished gold-tone clasp hardware|Decorative logo charm with pearl accents|Dual top handles with detachable crossbody strap|Secure zip-top closure"
+                     data-specs="Material: Premium pebbled leather with polyester satin lining|Dimensions: 21cm (H) x 25cm (W) x 12cm (D)|Weight: 1.3 lbs|Handle drop: 10cm|Strap drop: 48–56cm (adjustable & removable)">
+                    <div class="product-badge">New</div>
+                    <div class="product-image">
+                        <img src="images/handbag2.jpg" alt="Roselle Charm Mini Satchel – Dusty Rose">
+                    </div>
+                    <div class="product-info">
+                        <h3>Roselle Charm Mini Satchel – Dusty Rose</h3>
+                        <p class="product-category">Handbag</p>
+                        <p class="product-description">Playfully refined, the Roselle Charm Mini Satchel blends feminine...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱589.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="2"
+                                data-name="Roselle Charm Mini Satchel – Dusty Rose"
+                                data-price="589"
+                                data-image="images/handbag2.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="handbag"
+                     data-id="3"
+                     data-name="Noir Weave Élitaire Satchel – Black"
+                     data-price="499"
+                     data-image="images/handbag3.jpg"
+                     data-description="A bold interpretation of timeless black, the Noir Weave Élitaire Satchel is defined by its intricate woven panel detailing and elevated gold hardware. Designed for the modern sophisticate, it transitions seamlessly from executive meetings to evening affairs."
+                     data-features="Woven-texture side panels for visual depth|Structured silhouette with reinforced base|Decorative multi-tone tassel charm|Top handles and adjustable shoulder strap|Interior zip and slip compartments"
+                     data-specs="Material: Fine-grain leather with microfiber lining|Dimensions: 23cm (H) x 28cm (W) x 13cm (D)|Handle drop: 11cm|Strap drop: 50–58cm (adjustable)">
+                    <div class="product-image">
+                        <img src="images/handbag3.jpg" alt="Noir Weave Élitaire Satchel – Black">
+                    </div>
+                    <div class="product-info">
+                        <h3>Noir Weave Élitaire Satchel – Black</h3>
+                        <p class="product-category">Handbag</p>
+                        <p class="product-description">A bold interpretation of timeless black, the Noir Weave Élitaire...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱499.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="3"
+                                data-name="Noir Weave Élitaire Satchel – Black"
+                                data-price="499"
+                                data-image="images/handbag3.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="handbag"
+                     data-id="13"
+                     data-name="Rouge Lumière Statement Tote – Crimson"
+                     data-price="699"
+                     data-image="images/handbag4.jpg"
+                     data-description="Vibrant and unapologetically elegant, the Rouge Lumière Tote commands attention in a striking crimson shade. Accented with silver-tone hardware and a plush charm detail, it embodies confident luxury with contemporary edge."
+                     data-features="Structured top-handle design with modern metal accents|Decorative pom-pom and leaf charm detail|Detachable crossbody strap for versatile styling|Secure turn-lock style front accent with zip closure|Spacious interior with partition compartments"
+                     data-specs="Material: Textured premium leather with soft fabric lining|Dimensions: 24cm (H) x 29cm (W) x 13cm (D)|Handle drop: 12cm|Strap drop: 48–55cm (adjustable)">
+                    <div class="product-image">
+                        <img src="images/handbag4.jpg" alt="Rouge Lumière Statement Tote – Crimson">
+                    </div>
+                    <div class="product-info">
+                        <h3>Rouge Lumière Statement Tote – Crimson</h3>
+                        <p class="product-category">Handbag</p>
+                        <p class="product-description">Vibrant and unapologetically elegant, the Rouge Lumière Tote...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱699.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="13"
+                                data-name="Rouge Lumière Statement Tote – Crimson"
+                                data-price="699"
+                                data-image="images/handbag4.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="handbag"
+                     data-id="14"
+                     data-name="Gris Royale Metal-Handle Tote – Dove Grey"
+                     data-price="1499"
+                     data-image="images/handbag5.jpg"
+                     data-description="Understated yet striking, the Gris Royale Tote pairs a soft dove grey body with sculptural gold-tone metal handles. Finished with a refined tassel and signature charm, this piece offers architectural elegance for the modern woman."
+                     data-features="Statement gold-tone structured top handles|Smooth matte-texture exterior|Decorative tassel and charm accent|Detachable shoulder strap|Magnetic closure with interior zip pocket"
+                     data-specs="Material: Smooth vegan leather with microfiber lining|Dimensions: 22cm (H) x 27cm (W) x 12cm (D)|Handle drop: 9cm|Strap drop: 50–57cm (adjustable & removable)">
+                    <div class="product-image">
+                        <img src="images/handbag5.jpg" alt="Gris Royale Metal-Handle Tote – Dove Grey">
+                    </div>
+                    <div class="product-info">
+                        <h3>Gris Royale Metal-Handle Tote – Dove Grey</h3>
+                        <p class="product-category">Handbag</p>
+                        <p class="product-description">Perfect for special occasions with elegant details</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱1,499.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="14"
+                                data-name="Gris Royale Metal-Handle Tote – Dove Grey"
+                                data-price="1499"
+                                data-image="images/handbag5.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tote Bags -->
+                <div class="product-card" data-category="totebag"
+                     data-id="4"
+                     data-name="Élan Sculpt Tote – Ivory"
+                     data-price="999"
+                     data-image="images/tote1.jpg"
+                     data-badge="Sale"
+                     data-old-price="1599"
+                     data-description="A study in modern refinement, the Élan Sculpt Tote is defined by its fluid silhouette and architectural drape. Crafted for the woman who moves with quiet confidence, its soft ivory tone and elongated straps create an effortlessly elevated statement from desk to dinner."
+                     data-features="Sculpted side panels for a distinctive, contemporary shape|Extended double shoulder straps for elegant drop and comfort|Subtle gold-tone logo detailing|Spacious interior with secure zip pocket"
+                     data-specs="Material: Premium smooth calfskin leather with microfiber lining|Dimensions: 30cm (H) x 38cm (W) x 14cm (D)|Handle drop: 26cm">
+                    <div class="product-badge sale">Sale</div>
+                    <div class="product-image">
+                        <img src="images/tote1.jpg" alt="Élan Sculpt Tote – Ivory">
+                    </div>
+                    <div class="product-info">
+                        <h3>Élan Sculpt Tote – Ivory</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">A study in modern refinement, the Élan Sculpt Tote...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱999.00 <span class="old-price">₱1,599.00</span></span>
+                            <button type="button" class="add-to-cart"
+                                data-id="4"
+                                data-name="Élan Sculpt Tote – Ivory"
+                                data-price="999"
+                                data-image="images/tote1.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="totebag"
+                     data-id="5"
+                     data-name="Élan Sculpt Tote – Caramel"
+                     data-price="859"
+                     data-image="images/tote2.jpg"
+                     data-description="Rendered in a rich caramel hue, this edition of the Élan Sculpt Tote embodies warmth and sophistication. Its supple structure and minimalist lines make it a timeless companion for both tailored ensembles and relaxed luxury."
+                     data-features="Soft-structured body with reinforced base|Adjustable leather strap accents|Gold-tone hardware finish|Interior slip compartments for seamless organization"
+                     data-specs="Material: Full-grain calf leather with suede-touch lining|Dimensions: 30cm (H) x 38cm (W) x 14cm (D)|Handle drop: 26cm">
+                    <div class="product-image">
+                        <img src="images/tote2.jpg" alt="Élan Sculpt Tote – Caramel">
+                    </div>
+                    <div class="product-info">
+                        <h3>Élan Sculpt Tote – Caramel</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">Rendered in a rich caramel hue, this edition of the Élan Sculpt Tote embodies warmth and sophistication. Its supple structure and minimalist...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱859.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="5"
+                                data-name="Élan Sculpt Tote – Caramel"
+                                data-price="859"
+                                data-image="images/tote2.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="totebag"
+                     data-id="6"
+                     data-name="Verde Lumière Tote – Sage"
+                     data-price="799"
+                     data-image="images/tote3.jpg"
+                     data-description="Fresh yet refined, the Verde Lumière Tote in muted sage evokes understated luxury. Its clean geometry and subtle metallic accents make it a modern essential for elevated everyday wear."
+                     data-features="Structured silhouette with reinforced panels|Polished gold bar hardware detailing|Detachable crossbody strap for versatility|Secure top zip closure"
+                     data-specs="Material: Pebbled Italian leather with cotton-twill lining|Dimensions: 28cm (H) x 36cm (W) x 12cm (D)|Strap drop: 22cm (handles), 45–55cm (crossbody adjustable)">
+                    <div class="product-image">
+                        <img src="images/tote3.jpg" alt="Verde Lumière Tote – Sage">
+                    </div>
+                    <div class="product-info">
+                        <h3>Verde Lumière Tote – Sage</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">Fresh yet refined, the Verde Lumière Tote in muted sage evokes understated luxury. Its clean geometry and subtle metallic accents make it a modern essential...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱799.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="6"
+                                data-name="Verde Lumière Tote – Sage"
+                                data-price="799"
+                                data-image="images/tote3.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="totebag"
+                     data-id="15"
+                     data-name="Heritage Canvas Signature Tote – Sand & Saddle"
+                     data-price="849"
+                     data-image="images/tote4.jpg"
+                     data-description="Where heritage craftsmanship meets contemporary sophistication, the Heritage Canvas Signature Tote blends natural canvas with saddle leather trims. Designed for elevated leisure and refined travel."
+                     data-features="Premium canvas body with leather panel accents|Dual top handles and extended shoulder straps|Reinforced base for structure|Spacious interior for day-to-weekend versatility"
+                     data-specs="Material: Heavyweight cotton canvas with vegetable-tanned leather trims|Dimensions: 33cm (H) x 42cm (W) x 16cm (D)|Handle drop: 12cm (top handles), 26cm (shoulder straps)">
+                    <div class="product-image">
+                        <img src="images/tote4.jpg" alt="Heritage Canvas Signature Tote – Sand & Saddle">
+                    </div>
+                    <div class="product-info">
+                        <h3>Heritage Canvas Signature Tote – Sand & Saddle</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">Where heritage craftsmanship meets contemporary sophistication, the Heritage...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱849.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="15"
+                                data-name="Heritage Canvas Signature Tote – Sand & Saddle"
+                                data-price="849"
+                                data-image="images/tote4.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="totebag"
+                     data-id="16"
+                     data-name="Noir Atelier Curve Tote – Black"
+                     data-price="599"
+                     data-image="images/tote5.jpg"
+                     data-description="Sleek and commanding, the Noir Atelier Curve Tote is a masterclass in minimalist luxury. Its gently curved silhouette and immaculate black finish create a bold yet refined presence."
+                     data-features="Sculpted curved top edge|Extended tubular leather handles|Subtle gold foil logo|Magnetic snap closure with inner zip pocket"
+                     data-specs="Material: Polished box leather with suede lining|Dimensions: 32cm (H) x 37cm (W) x 15cm (D)|Handle drop: 24cm">
+                    <div class="product-image">
+                        <img src="images/tote5.jpg" alt="Noir Atelier Curve Tote – Black">
+                    </div>
+                    <div class="product-info">
+                        <h3>Noir Atelier Curve Tote – Black</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">Sleek and commanding, the Noir Atelier Curve Tote is a masterclass in...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱599.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="16"
+                                data-name="Noir Atelier Curve Tote – Black"
+                                data-price="599"
+                                data-image="images/tote5.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="totebag"
+                     data-id="17"
+                     data-name="Noir Atelier Curve Tote – Cognac"
+                     data-price="349"
+                     data-image="images/tote6.jpg"
+                     data-description="In sumptuous cognac leather, the Noir Atelier Curve Tote radiates warmth and prestige. A timeless investment piece, it pairs impeccable craftsmanship with everyday practicality."
+                     data-features="Rich hand-finished leather|Structured yet supple body|Protective base panel|Interior organizational compartments"
+                     data-specs="Material: Hand-burnished calf leather with suede lining|Dimensions: 32cm (H) x 37cm (W) x 15cm (D)|Handle drop: 24cm">
+                    <div class="product-image">
+                        <img src="images/tote6.jpg" alt="Noir Atelier Curve Tote – Cognac">
+                    </div>
+                    <div class="product-info">
+                        <h3>Noir Atelier Curve Tote – Cognac</h3>
+                        <p class="product-category">Tote Bag</p>
+                        <p class="product-description">In sumptuous cognac leather, the Noir Atelier Curve Tote...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱349.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="17"
+                                data-name="Noir Atelier Curve Tote – Cognac"
+                                data-price="349"
+                                data-image="images/tote6.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="crossbag"
+                     data-id="8"
+                     data-name="Heritage Voyage Multi-Zip Crossbody – Cognac"
+                     data-price="799"
+                     data-image="images/crossbag1.jpg"
+                     data-description="Crafted for the modern traveler, the Heritage Voyage Crossbody blends rich cognac leather with statement detailing. Multiple compartments and a bold patterned strap create a piece that is both practical and unmistakably refined."
+                     data-features="Triple zip compartments for elevated organization|Decorative front zip pocket with polished gold hardware|Embroidered jacquard shoulder strap for distinctive styling|Compact yet spacious interior design"
+                     data-specs="Material: Smooth grain leather with fabric lining|Dimensions: 17cm (H) x 25cm (W) x 10cm (D)|Strap drop: 45–62cm (adjustable & detachable)">
+                    <div class="product-image">
+                        <img src="images/crossbag1.jpg" alt="Heritage Voyage Multi-Zip Crossbody – Cognac">
+                    </div>
+                    <div class="product-info">
+                        <h3>Heritage Voyage Multi-Zip Crossbody – Cognac</h3>
+                        <p class="product-category">Crossbody Bag</p>
+                        <p class="product-description">Crafted for the modern traveler, the Heritage...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱799.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="8"
+                                data-name="Heritage Voyage Multi-Zip Crossbody – Cognac"
+                                data-price="799"
+                                data-image="images/crossbag1.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="crossbag"
+                     data-id="9"
+                     data-name="Étoile Zip Camera Bag – Cream"
+                     data-price="649"
+                     data-image="images/crossbag2.jpg"
+                     data-description="Understated yet effortlessly chic, the Étoile Zip Camera Bag is designed for refined everyday wear. Its soft cream pebbled texture is complemented by a woven statement strap, blending contemporary comfort with discreet luxury."
+                     data-features="Double zip-top compartments for organized storage|Wide jacquard woven shoulder strap|Soft-structured silhouette with minimalist profile|Interior slip and zip pockets for essentials"
+                     data-specs="Material: Pebbled leather with cotton-blend lining|Dimensions: 16cm (H) x 23cm (W) x 9cm (D)|Strap drop: 45–60cm (adjustable & removable)">
+                    <div class="product-image">
+                        <img src="images/crossbag2.jpg" alt="Étoile Zip Camera Bag – Cream">
+                    </div>
+                    <div class="product-info">
+                        <h3>Étoile Zip Camera Bag – Cream</h3>
+                        <p class="product-category">Crossbody Bag</p>
+                        <p class="product-description">Understated yet effortlessly chic, the Étoile Zip...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱649.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="9"
+                                data-name="Étoile Zip Camera Bag – Cream"
+                                data-price="649"
+                                data-image="images/crossbag2.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shoulder Bags -->
+                <div class="product-card" data-category="shoulderbag"
+                     data-id="10"
+                     data-name="Éclipse Signature Flap Bag – Noir"
+                     data-price="519"
+                     data-image="images/shoulder1.jpg"
+                     data-badge="Premium"
+                     data-description="Bold in its minimalism, the Éclipse Signature Flap Bag is a study in modern sophistication. Crafted from richly textured black leather and accented with a statement gold chain strap, it exudes quiet confidence and elevated refinement."
+                     data-features="Structured envelope flap design|Polished gold-tone chain shoulder strap|Magnetic snap closure|Spacious interior with divided compartments|Subtle metallic logo detail"
+                     data-specs="Material: Pebbled full-grain leather with microfiber lining|Dimensions: 20cm (H) x 28cm (W) x 10cm (D)|Strap drop: 30cm (shoulder) / 52cm (crossbody style)">
+                    <div class="product-badge">Premium</div>
+                    <div class="product-image">
+                        <img src="images/shoulder1.jpg" alt="Éclipse Signature Flap Bag – Noir">
+                    </div>
+                    <div class="product-info">
+                        <h3>Éclipse Signature Flap Bag – Noir</h3>
+                        <p class="product-category">Shoulder Bag</p>
+                        <p class="product-description">Bold in its minimalism, the Éclipse Signature Flap Bag...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱519.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="10"
+                                data-name="Éclipse Signature Flap Bag – Noir"
+                                data-price="519"
+                                data-image="images/shoulder1.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoulderbag"
+                     data-id="11"
+                     data-name="Soleil Quilted Chain Bag – Honey Beige"
+                     data-price="489"
+                     data-image="images/shoulder2.jpg"
+                     data-description="Radiating warmth and elegance, the Soleil Quilted Chain Bag is crafted in supple honey-beige leather with soft quilted detailing. The sculptural gold-tone clasp and slender chain strap create a timeless piece designed for refined day-to-evening transitions."
+                     data-features="Soft quilted leather exterior|Signature sculpted gold-tone clasp closure|Chain-link shoulder strap|Structured flap silhouette|Interior slip pocket for essentials"
+                     data-specs="Material: Supple lambskin leather with suede-touch lining|Dimensions: 16cm (H) x 26cm (W) x 8cm (D)|Strap drop: 28cm (single chain) / 50cm (extended)">
+                    <div class="product-image">
+                        <img src="images/shoulder2.jpg" alt="Soleil Quilted Chain Bag – Honey Beige">
+                    </div>
+                    <div class="product-info">
+                        <h3>Soleil Quilted Chain Bag – Honey Beige</h3>
+                        <p class="product-category">Shoulder Bag</p>
+                        <p class="product-description">Radiating warmth and elegance, the Soleil Quilted...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱489.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="11"
+                                data-name="Soleil Quilted Chain Bag – Honey Beige"
+                                data-price="489"
+                                data-image="images/shoulder2.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="shoulderbag"
+                     data-id="12"
+                     data-name="Éclipse Signature Flap Bag – Noir"
+                     data-price="459"
+                     data-image="images/shoulder3.jpg"
+                     data-badge="New"
+                     data-description="Bold in its minimalism, the Éclipse Signature Flap Bag is a study in modern sophistication. Crafted from richly textured black leather and accented with a statement gold chain strap, it exudes quiet confidence and elevated refinement."
+                     data-features="Structured envelope flap design|Polished gold-tone chain shoulder strap|Magnetic snap closure|Spacious interior with divided compartments|Subtle metallic logo detail"
+                     data-specs="Material: Pebbled full-grain leather with microfiber lining|Dimensions: 20cm (H) x 28cm (W) x 10cm (D)|Strap drop: 30cm (shoulder) / 52cm (crossbody style)">
+                    <div class="product-badge">New</div>
+                    <div class="product-image">
+                        <img src="images/shoulder3.jpg" alt="Éclipse Signature Flap Bag – Noir">
+                    </div>
+                    <div class="product-info">
+                        <h3>Éclipse Signature Flap Bag – Noir</h3>
+                        <p class="product-category">Shoulder Bag</p>
+                        <p class="product-description">Bold in its minimalism, the Éclipse Signature...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱459.00</span>
+                            <button type="button" class="add-to-cart"
+                                data-id="12"
+                                data-name="Éclipse Signature Flap Bag – Noir"
+                                data-price="459"
+                                data-image="images/shoulder3.jpg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><img src="images/logo-mark.svg" alt="" width="34" height="34"><span>VALENTIQUE</span></div>
+                    <p>Your premium destination for quality bags.</p>
+                    <p class="footer-contact">
+                        <span data-store="location"></span>
+                        <a data-store="email" href="#"></a>
+                        <a data-store="phone" href="#"></a>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Categories</h2>
+                    <ul>
+                        <li><a href="shop.html#handbag">Handbags</a></li>
+                        <li><a href="shop.html#totebag">Tote Bags</a></li>
+                        <li><a href="shop.html#crossbag">Crossbody Bags</a></li>
+                        <li><a href="shop.html#shoulderbag">Shoulder Bags</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Follow Us</h2>
+                    <div class="social-links" data-social-links></div>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span data-year>2026</span> VALENTIQUE. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="icons.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="shop.js"></script>
+  <script src="../demo.js" data-demo="valentique"></script>
+</body>
+</html>

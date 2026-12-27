@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Home · eBoto</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" data-header></header>
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title" data-greet>Your vote, counted in seconds.</h1>
+          <p>Pick your President, Vice President and up to 12 Senators on one ballot. Your choices are saved without your name, and the count on the Results page updates as soon as you submit.</p>
+          <div class="hero__actions" data-cta></div>
+        </div>
+        <aside class="status-card card" aria-live="polite" data-status></aside>
+      </section>
+
+      <section class="section" aria-labelledby="how">
+        <h2 id="how">How voting works</h2>
+        <div class="steps">
+          <div class="step card"><b>1</b><h3>Sign in</h3><p>Use the name, precinct number and MPIN you registered with.</p></div>
+          <div class="step card"><b>2</b><h3>Fill your ballot</h3><p>Choose one President, one Vice President and up to 12 Senators. The ballot stops you from picking too many.</p></div>
+          <div class="step card"><b>3</b><h3>Review and submit</h3><p>Check your picks, confirm, and keep the receipt code. You can vote only once.</p></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="offices">
+        <h2 id="offices">Who you are voting for</h2>
+        <div class="offices">
+          <div class="office card"><h3>President</h3><p>Leads the country, carries out the laws and represents the nation abroad.</p><span>Pick 1</span></div>
+          <div class="office card"><h3>Vice President</h3><p>Takes over if the President cannot serve, and often leads special programs.</p><span>Pick 1</span></div>
+          <div class="office card"><h3>Senators</h3><p>Write and pass national laws. Twelve seats are filled in each election.</p><span>Pick up to 12</span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="rights">
+        <h2 id="rights" class="visually-hidden">Your right to vote</h2>
+        <figure class="quote card">
+          <blockquote>“Suffrage may be exercised by all citizens of the Philippines, not otherwise disqualified by law, who are at least eighteen years of age…”</blockquote>
+          <cite>1987 Constitution, Article V, Section 1</cite>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details class="card"><summary>Can anyone see who I voted for?</summary><p>No. Your ballot is saved without your name. The system only remembers that you have voted, so you can&#39;t vote twice.</p></details>
+          <details class="card"><summary>What is the receipt code for?</summary><p>It shows that your ballot was recorded. Keep it if you want proof that you voted.</p></details>
+          <details class="card"><summary>I forgot my MPIN.</summary><p>Ask the election admin to remove your registration, then register again before you vote.</p></details>
+          <details class="card"><summary>Is this a real election?</summary><p>No. eBoto is a student project. The candidates are made up and every vote stays in this browser.</p></details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer" data-footer></footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/home.js"></script>
+  <script src="../demo.js" data-demo="eboto"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,60&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Doctor · HealthWell Medical Center</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-header></header>
+  <main id="main">
+    <div class="wrap">
+      <section class="panel" data-panel="today">
+        <div class="page-top"><div><h1 data-title>Your week</h1><p data-sub></p></div><button class="btn btn--ghost btn--sm" type="button" data-today>Jump to today</button></div>
+        <div class="week" role="group" aria-label="Choose a day"><button class="week__arrow" type="button" data-shift="-7" aria-label="Previous week">‹</button><div style="display:contents" data-week></div><button class="week__arrow" type="button" data-shift="7" aria-label="Next week">›</button></div>
+        <div class="daybar"><h2 data-dayname></h2><p data-daysum></p></div>
+        <div class="desk">
+          <ol class="planner" data-planner aria-label="Time slots"></ol>
+          <aside class="chart" aria-live="polite" data-chart></aside>
+        </div>
+      </section>
+      <section class="panel" data-panel="patients" hidden>
+        <div class="page-top"><div><h1>My patients</h1><p>Everyone you have seen or will see, with their last visit.</p></div></div>
+        <div class="sheet-box"><div class="toolbar"><label class="visually-hidden" for="pt-search">Search patients</label><input class="search" id="pt-search" type="search" placeholder="Search by name or ID"></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Age</th><th>Visits</th><th>Last visit</th><th>Next visit</th><th></th></tr></thead><tbody data-patients></tbody></table></div></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer" data-footer></footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="../demo.js" data-demo="healthwell"></script>
+</body>
+</html>

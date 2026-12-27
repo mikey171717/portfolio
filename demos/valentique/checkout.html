@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - VALENTIQUE</title>
+    <meta name="description" content="Check out your VALENTIQUE bags: free shipping and cash on delivery.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="VALENTIQUE, home"><img src="images/logo-mark.svg" alt="" width="38" height="38"><span>VALENTIQUE</span></a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i data-icon="menu"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main">
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 class="checkout-title">Checkout</h1>
+
+            <div class="checkout-empty" id="checkoutEmpty" hidden>
+                <p>Your cart is empty, so there's nothing to check out yet.</p>
+                <a href="shop.html" class="cta-button secondary">Browse the collection</a>
+            </div>
+
+            <div class="checkout-container">
+                <!-- Left Side - Forms -->
+                <div class="checkout-forms">
+                    <!-- Contact Information -->
+                    <div class="checkout-card">
+                        <h2 class="checkout-card-title">
+                            <span class="step-number" aria-hidden="true">1</span>
+                            Contact Information
+                        </h2>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required autocomplete="email" placeholder="your.email@example.com">
+                            <small>We'll send your order details here</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required autocomplete="tel" placeholder="0912 345 6789">
+                            <small>For delivery updates and coordination</small>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Information -->
+                    <div class="checkout-card">
+                        <h2 class="checkout-card-title">
+                            <span class="step-number" aria-hidden="true">2</span>
+                            Delivery Information
+                        </h2>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required autocomplete="name" placeholder="Juan Dela Cruz">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <select id="country" required autocomplete="country-name">
+                                <option value="Philippines">Philippines</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Complete Address *</label>
+                            <input type="text" id="address" required autocomplete="street-address" placeholder="House No., Street Name, Barangay">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" required autocomplete="address-level2" placeholder="Manila">
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">Postal Code *</label>
+                                <input type="text" id="postalCode" required autocomplete="postal-code" inputmode="numeric" maxlength="4" placeholder="1000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-card">
+                        <h2 class="checkout-card-title" id="paymentTitle">
+                            <span class="step-number" aria-hidden="true">3</span>
+                            Payment Method
+                        </h2>
+                        <div class="payment-methods" role="radiogroup" aria-labelledby="paymentTitle">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div class="payment-card">
+                                    <div class="payment-icon"><i data-icon="banknote"></i></div>
+                                    <div class="payment-details">
+                                        <h4>Cash on Delivery</h4>
+                                        <p>Pay when you receive your order</p>
+                                    </div>
+                                    <div class="payment-checkmark" aria-hidden="true">✓</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Order Summary -->
+                <div class="order-summary-sticky">
+                    <div class="checkout-card order-summary">
+                        <h2 class="checkout-card-title">Order Summary</h2>
+
+                        <div class="summary-items" id="summaryItems">
+                            <!-- Filled in by checkout.js -->
+                        </div>
+
+                        <div class="voucher-section">
+                            <div class="voucher-input-group">
+                                <input type="text" id="voucherCode" placeholder="Enter voucher code" aria-label="Voucher code" autocapitalize="characters">
+                                <button type="button" id="applyVoucher" class="apply-voucher-btn">Apply</button>
+                            </div>
+                            <div id="voucherMessage" class="voucher-message" role="status" aria-live="polite"></div>
+                        </div>
+
+                        <div class="summary-totals">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summarySubtotal">₱0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span class="free-badge">FREE</span>
+                            </div>
+                            <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                                <span>Discount</span>
+                                <span class="discount-amount" id="discountAmount">−₱0.00</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>Total</span>
+                                <span id="summaryTotal">₱0.00</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="placeOrderBtn" class="place-order-btn">
+                            Place Order
+                        </button>
+                        <p id="orderStatus" class="form-status" role="alert" tabindex="-1"></p>
+
+                        <div class="secure-checkout">
+                            <i data-icon="lock"></i>
+                            <span>Your details are only used for this order</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p>Placing your order…</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><img src="images/logo-mark.svg" alt="" width="34" height="34"><span>VALENTIQUE</span></div>
+                    <p>Your premium destination for quality bags.</p>
+                </div>
+                <div class="footer-section">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span data-year>2026</span> VALENTIQUE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="icons.js"></script>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+  <script src="../demo.js" data-demo="valentique"></script>
+</body>
+</html>
