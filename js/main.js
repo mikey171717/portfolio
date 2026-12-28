@@ -790,7 +790,7 @@
   /* ---------- projects ---------- */
   function projectCard(p, index) {
     var live = p.links && p.links.demo ? '<a class="card__icon-btn" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener" aria-label="Live demo of ' + esc(p.title) + ' (opens in a new tab)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "";
-    var code = p.links && p.links.github ? '<a class="card__icon-btn" href="' + esc(p.links.github) + '" target="_blank" rel="noopener" aria-label="Source code of ' + esc(p.title) + ' (opens in a new tab)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "";
+    var code = p.links && p.links.github ? '<a class="card__icon-btn" href="' + esc(p.links.github) + '" target="_blank" rel="noopener" aria-label="GitHub repository for ' + esc(p.title) + ' (opens in a new tab)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "";
     return '<article class="card pcard" aria-labelledby="project-' + index + '-title">' +
       '<div class="card__media"><img src="' + esc(p.thumbnail) + '" alt="' + esc(p.thumbnailAlt || p.title) + '" loading="lazy" width="800" height="500"></div>' +
       '<div class="card__body">' +

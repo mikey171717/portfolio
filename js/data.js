@@ -222,7 +222,7 @@ window.PORTFOLIO = {
       thumbnailAlt: "Three phones showing the Cracker home screen, a crack outlined in red with a Moderate risk level, and the crack measurements",
       links: {
         demo: "",   // e.g. a demo video or APK link
-        github: ""  // e.g. "https://github.com/your-username/cracker"
+        github: "https://github.com/mikey171717/Cracker"
       },
       features: [
         "Measures a wall crack from a single photo and reports width, length, type, risk level, and recommended actions in about 7 seconds.",
