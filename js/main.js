@@ -377,7 +377,7 @@
     lanyardStart = function () { started = true; if (inView()) visible = true; play(); };
   }
 
-  /* ---------- loading screen: "Port" upright, "folio" in italic serif ---------- */
+  /* ---------- loading screen: about 3 seconds in all (1.8 loading, 0.3 pause, 0.9 curtain) ---------- */
   function runLoader(done) {
     var el = $("[data-loader]");
     if (!el || !root.classList.contains("is-loading")) { if (el) el.remove(); done(); return; }
@@ -389,24 +389,24 @@
     // stagger the floating tiles and code glyphs so they arrive one by one
     $all(".loader__tile", el).forEach(function (t, k) { t.style.setProperty("--k", k); });
     $all(".loader__glyph", el).forEach(function (g, k) { g.style.setProperty("--k", k); });
-    var start = null, DURATION = 3600, finished = false;
+    var start = null, DURATION = 1800, finished = false;
     function finish() {
       if (finished) return; finished = true;
       try { sessionStorage.setItem("intro-seen", "1"); } catch (e) {}
       el.classList.add("is-done");
       // let the curtain start lifting before the page underneath begins its own entrance
-      setTimeout(function () { root.classList.remove("is-loading"); done(); }, 350);
-      setTimeout(function () { el.remove(); }, 1500);
+      setTimeout(function () { root.classList.remove("is-loading"); done(); }, 250);
+      setTimeout(function () { el.remove(); }, 1100);
     }
     function tick(t) {
       if (start === null) start = t;
       var p = Math.min(1, (t - start) / DURATION), eased = 1 - Math.pow(1 - p, 3);
       bar.style.setProperty("--p", (eased * 100).toFixed(1));
       pct.textContent = ("00" + Math.round(eased * 100)).slice(-3);
-      if (p < 1) requestAnimationFrame(tick); else { el.classList.add("is-full"); setTimeout(finish, 650); }
+      if (p < 1) requestAnimationFrame(tick); else { el.classList.add("is-full"); setTimeout(finish, 300); }
     }
     requestAnimationFrame(tick);
-    setTimeout(finish, DURATION + 1800); // in case animation frames are paused
+    setTimeout(finish, DURATION + 1200); // in case animation frames are paused
     el.addEventListener("click", finish); // a click skips it
   }
 
