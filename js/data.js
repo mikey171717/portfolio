@@ -636,21 +636,20 @@ window.PORTFOLIO = {
   /* ------------------------------------------------------------------ */
   /* CERTIFICATES                                                        */
   /* Every certificate here is shown, one card each.                     */
+  /* They appear in this order, so keep the strongest ones first.        */
   /* `file`:    the certificate itself, an image or a .pdf.              */
   /* `preview`: an image of it. Shown on the card and in the pop-up      */
   /*            viewer. For an image certificate you can leave it out.   */
   /* A PDF also gets an "Open PDF" button that opens it in a new tab.    */
   /* ------------------------------------------------------------------ */
   certificates: [
-    { title: "Canva for Beginners", issuer: "Simplilearn SkillUp", topic: "Design", date: "Dec 7, 2026", file: "assets/certificates/canva-for-beginners.pdf", preview: "assets/certificates/canva-for-beginners.jpg" },
-    { title: "Introduction to Figma", issuer: "Simplilearn SkillUp", topic: "Design", date: "Dec 7, 2026", file: "assets/certificates/introduction-to-figma.pdf", preview: "assets/certificates/introduction-to-figma.jpg" },
-    { title: "Introduction to Flutter", issuer: "Simplilearn SkillUp", topic: "Mobile", date: "Dec 6, 2026", file: "assets/certificates/introduction-to-flutter.pdf", preview: "assets/certificates/introduction-to-flutter.jpg" },
     { title: "JavaScript Essentials 1", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/javascript-essentials-1.pdf", preview: "assets/certificates/javascript-essentials-1.jpg" },
     { title: "JavaScript Essentials 2", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/javascript-essentials-2.pdf", preview: "assets/certificates/javascript-essentials-2.jpg" },
-    { title: "HTML Essentials", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/html-essentials.pdf", preview: "assets/certificates/html-essentials.jpg" },
-    { title: "CSS Essentials", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/css-essentials.pdf", preview: "assets/certificates/css-essentials.jpg" },
     { title: "Python Essentials 1", issuer: "Cisco Networking Academy", topic: "Programming", date: "Dec 3, 2026", file: "assets/certificates/python-essentials-1.pdf", preview: "assets/certificates/python-essentials-1.jpg" },
     { title: "Python Essentials 2", issuer: "Cisco Networking Academy", topic: "Programming", date: "Dec 3, 2026", file: "assets/certificates/python-essentials-2.pdf", preview: "assets/certificates/python-essentials-2.jpg" },
+    { title: "HTML Essentials", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/html-essentials.pdf", preview: "assets/certificates/html-essentials.jpg" },
+    { title: "CSS Essentials", issuer: "Cisco Networking Academy", topic: "Web", date: "Dec 4, 2026", file: "assets/certificates/css-essentials.pdf", preview: "assets/certificates/css-essentials.jpg" },
+    { title: "Introduction to Flutter", issuer: "Simplilearn SkillUp", topic: "Mobile", date: "Dec 6, 2026", file: "assets/certificates/introduction-to-flutter.pdf", preview: "assets/certificates/introduction-to-flutter.jpg" },
     {
       title: "AI Ready ASEAN: Certificate of Completion",
       issuer: "ASEAN Foundation",
@@ -659,7 +658,9 @@ window.PORTFOLIO = {
       date: "May 11, 2026",
       file: "assets/certificates/ai-ready-asean.pdf",
       preview: "assets/certificates/ai-ready-asean.jpg"
-    }
+    },
+    { title: "Introduction to Figma", issuer: "Simplilearn SkillUp", topic: "Design", date: "Dec 7, 2026", file: "assets/certificates/introduction-to-figma.pdf", preview: "assets/certificates/introduction-to-figma.jpg" },
+    { title: "Canva for Beginners", issuer: "Simplilearn SkillUp", topic: "Design", date: "Dec 7, 2026", file: "assets/certificates/canva-for-beginners.pdf", preview: "assets/certificates/canva-for-beginners.jpg" }
   ],
 
   /* ------------------------------------------------------------------ */
