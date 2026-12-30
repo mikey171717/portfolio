@@ -33,6 +33,15 @@
     return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) +
       '<span class="visually-hidden"> (opens in a new tab)</span></a>';
   }
+  // Outlined lettering. The font builds some letters from overlapping pieces, so a plain CSS
+  // stroke shows lines inside them. Here the letter shapes hide everything but the outer edge.
+  var outlineCount = 0;
+  function outlined(text) {
+    var id = "outline-" + (++outlineCount), box = 'x="-.3em" y="-1.3em" width="' + (text.length * 1.2 + .6) + 'em" height="1.9em"';
+    return '<span class="outlined"><svg class="outlined__art" width="1" height="1" aria-hidden="true" focusable="false">' +
+      '<mask id="' + id + '" maskUnits="userSpaceOnUse" ' + box + '><text x="0" y="1">' + esc(text) + "</text></mask>" +
+      "<rect " + box + ' mask="url(#' + id + ')"/></svg><span class="outlined__text">' + esc(text) + "</span></span>";
+  }
   function tagList(items, label) {
     return '<ul class="tags" aria-label="' + esc(label || "Tech stack") + '">' +
       (items || []).map(function (t) { return '<li class="tag">' + esc(t) + "</li>"; }).join("") + "</ul>";
@@ -60,7 +69,7 @@
 
     $("[data-hero-text]").innerHTML =
       '<p class="hero__hello" data-step style="--d:1">Hello, I\'m</p>' +
-      '<h1 id="hero-name" class="hero__name" data-step style="--d:2"><span class="hero__name-solid">' + esc(parts[0]) + '</span> <span class="hero__name-outline">' + esc(parts.slice(1, Math.max(2, parts.length - 2)).join(" ")) + '</span><span class="visually-hidden"> ' + esc(last) + "</span></h1>" +
+      '<h1 id="hero-name" class="hero__name" data-step style="--d:2"><span class="hero__name-solid">' + esc(parts[0]) + '</span> <span class="hero__name-outline">' + outlined(parts.slice(1, Math.max(2, parts.length - 2)).join(" ")) + '</span><span class="visually-hidden"> ' + esc(last) + "</span></h1>" +
       '<p class="hero__role" data-step style="--d:3"><span class="visually-hidden">' + esc(p.title) + ". " + esc(roles.join(", ")) + ", based in " + esc(p.location || "") + ".</span>" +
         '<span aria-hidden="true"><strong data-typed>' + esc(roles[0]) + '</strong><span class="hero__caret"></span>' +
         "</span></p>" +
@@ -174,7 +183,7 @@
             var logo = { "HTML": "html", "CSS": "css", "JavaScript": "javascript", "Flutter": "flutter", "Python": "python", "TensorFlow Lite": "tensorflow", "TensorFlow": "tensorflow", "OpenCV": "opencv", "Firestore": "firebase", "Firebase": "firebase" }[t];
             return '<li title="' + esc(t) + '">' + (logo ? '<i class="idcard__logo" style="-webkit-mask-image:url(assets/icons/' + logo + '.svg);mask-image:url(assets/icons/' + logo + '.svg)"></i>' : esc(t.slice(0, 2))) + "</li>";
           }).join("") + "</ul>" +
-          '<p class="idcard__role"><span>' + esc(roleA) + "</span><span>" + esc(roleB) + "</span></p>" +
+          '<p class="idcard__role"><span>' + esc(roleA) + "</span><span>" + outlined(roleB) + "</span></p>" +
           '<span class="idcard__mini idcard__mini--a">///</span><span class="idcard__mini idcard__mini--b">///</span>' +
           '<img class="idcard__photo" src="assets/id-photo.png" alt="" width="720" height="720" draggable="false">' +
           '<p class="idcard__pill"><span>Portfolio</span><span>' + esc(p.badgeId || "") + arrow + "</span></p>" +
@@ -184,7 +193,7 @@
           '<span class="idcard__slot"></span><span class="idcard__frame"></span>' + bar +
           '<i class="idcard__crest">' + spark + "</i>" +
           logo("center") +
-          '<p class="idcard__role idcard__role--center"><span>' + esc(roleA) + "</span><span>" + esc(roleB) + "</span></p>" +
+          '<p class="idcard__role idcard__role--center"><span>' + esc(roleA) + "</span><span>" + outlined(roleB) + "</span></p>" +
           '<span class="idcard__ticks idcard__ticks--rule">///</span>' +
           '<p class="idcard__pill idcard__pill--big"><span>BSIT, Class of ' + esc(classYear) + "</span><span>" + esc(p.location || "") + "</span></p>" +
           '<p class="idcard__year">Portfolio / ' + year + "</p>" +
@@ -1078,8 +1087,11 @@
       [".folders-sec .container", ":scope > .folders-hint"], [".site-footer__inner", ":scope > *"]
     ];
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+      entries.forEach(function (en) {
+        // 8% of a group, or 48px of a very tall one (the tool list on phones), is enough to start
+        if (en.isIntersecting && (en.intersectionRatio >= 0.08 || en.intersectionRect.height >= 48)) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: [0, 0.01, 0.02, 0.04, 0.08] });
     groups.forEach(function (g) {
       $all(g[0]).forEach(function (host) {
         var kids = $all(g[1], host);

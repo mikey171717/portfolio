@@ -363,7 +363,7 @@ button { font: inherit; color: inherit; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 6px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; font-weight: 600; }
 .expertise { list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-.expertise li { padding: 24px; display: grid; gap: 12px; align-content: start; }
+.expertise > li { padding: 24px; display: grid; gap: 12px; align-content: start; }
 .expertise h4 { font-size: 1.02rem; font-weight: 500; line-height: 1.35; }
 .expertise p { color: var(--muted); font-size: .93rem; }
 
@@ -625,11 +625,15 @@ h1, h2, h3, h4 { font-weight: 600; }
 @media (min-width: 960px) { .hero__name { font-size: calc((min(100vw, 1160px) - 104px) * .064); } }
 .hero__name-solid { display: block; }
 .hero__name-outline {
-  display: block; color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text) 75%, transparent);
+  display: block;
+  --outline: color-mix(in srgb, var(--text) 75%, transparent); --outline-w: 2px;
 }
-/* Fallback where outlined text is not supported */
-@supports not (-webkit-text-stroke: 1px #000) { .hero__name-outline { color: var(--muted); } }
+/* Outlined lettering, built by outlined() in main.js: only the outer edge of each letter shows */
+.outlined { white-space: nowrap; }
+.outlined__text { color: transparent; }
+.outlined__art { display: inline-block; width: 1px; height: 1px; margin: 0 -1px 0 0; overflow: visible; vertical-align: baseline; pointer-events: none; }
+.outlined__art rect { fill: var(--outline, currentColor); }
+.outlined__art text { fill: #000; stroke: #fff; stroke-width: calc(var(--outline-w, 1.2px) * 2); stroke-linejoin: miter; stroke-miterlimit: 2; paint-order: stroke; }
 .hero__role { margin-top: 26px; font-family: var(--sans); font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 500; }
 .hero__role strong { color: var(--accent); font-weight: 700; }
 .hero__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: .86rem; color: var(--faint); font-weight: 600; }
@@ -806,8 +810,9 @@ h1, h2, h3, h4 { font-weight: 600; }
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 66px; text-align: center;
   font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: .9; letter-spacing: -0.04em;
 }
-.idcard__role span { display: block; font-size: 2.05rem; }
-.idcard__role span + span { color: transparent; -webkit-text-stroke: 1.2px #FAFAFA; }
+.idcard__role > span { display: block; font-size: 2.05rem; }
+.idcard__role > span + span { --outline: #FAFAFA; --outline-w: .9px; }
+.idcard__role .outlined { letter-spacing: .03em; margin-right: -.03em; }
 .idcard__photo {
   position: absolute; z-index: 2; left: 50%; bottom: 12px; width: 70%; height: auto; margin-left: -35%;
   filter: grayscale(1) contrast(1.08) brightness(.95); pointer-events: none;
@@ -824,7 +829,7 @@ h1, h2, h3, h4 { font-weight: 600; }
 .idcard__mark { margin-top: 30px; font-family: var(--display); font-weight: 800; font-size: .8rem; width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid #FAFAFA; border-radius: 9px; }
 .idcard__brand--center { margin: 12px 0 0; font-size: 2.5rem; max-width: none; text-align: center; }
 .idcard__role--center { position: static; margin-top: 18px; }
-.idcard__role--center span { font-size: 1.45rem; font-style: normal; }
+.idcard__role--center > span { font-size: 1.45rem; font-style: normal; }
 .idcard__ticks--rule { display: flex; align-items: center; gap: 10px; width: 78%; margin-top: 10px; font-size: .8rem; }
 .idcard__ticks--rule::before, .idcard__ticks--rule::after { content: ""; flex: 1; height: 1.5px; background: rgba(250, 250, 250, .6); }
 .idcard__pill--big { position: static; transform: none; margin-top: 24px; padding: 9px 16px; font-size: .64rem; background: transparent; border-width: 1.5px; }
@@ -840,9 +845,9 @@ h1, h2, h3, h4 { font-weight: 600; }
   .idcard { width: 240px; }
   .idcard__face { min-height: 360px; }
   .idcard__brand { font-size: 1.8rem; }
-  .idcard__role span { font-size: 1.7rem; }
+  .idcard__role > span { font-size: 1.7rem; }
   .idcard__brand--center { font-size: 2.1rem; }
-  .idcard__role--center span { font-size: 1.25rem; }
+  .idcard__role--center > span { font-size: 1.25rem; }
   .idcard__code { width: 112px; font-size: 5.6px; }
   .idcard__tools { top: 86px; }
 }
@@ -886,7 +891,6 @@ html, body { overflow-x: clip; }
 .hero__hello::before { content: none; }
 .hero__name { font-size: clamp(3.6rem, 19vw, 8rem); line-height: .9; }
 @media (min-width: 960px) { .hero__name { font-size: clamp(5.5rem, 10.5vw, 9.5rem); } }
-.hero__name-outline { -webkit-text-stroke-width: 2px; }
 .hero__meta span::before { content: none; }
 .hero__meta svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
 
@@ -920,7 +924,7 @@ html, body { overflow-x: clip; }
 .ambient__d { width: 28vmax; height: 28vmax; top: 10%; left: -8vmax; background: var(--glow-d); }
 
 /* every panel and card */
-.spot, .stat, .timeline__card, .honors li, .contact__form, .skill-group, .expertise li {
+.spot, .stat, .timeline__card, .honors li, .contact__form, .skill-group, .expertise > li {
   background: linear-gradient(160deg, var(--glass-shine), transparent 40%), var(--glass);
   border: 1px solid var(--glass-border);
   backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
@@ -965,7 +969,7 @@ html, body { overflow-x: clip; }
 }
 /* where blur is not supported, fall back to solid panels so text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .spot, .stat, .timeline__card, .honors li, .contact__form, .skill-group, .expertise li, .modal, .viewer, .site-header { background: var(--surface); }
+  .spot, .stat, .timeline__card, .honors li, .contact__form, .skill-group, .expertise > li, .modal, .viewer, .site-header { background: var(--surface); }
 }
 
 /* real tool logos on the ID card, tinted to match the card */
@@ -1071,8 +1075,8 @@ html, body { overflow-x: clip; }
 }
 .idcard__back .idcard__brand--center { margin-top: 10px; font-size: 2.1rem; }
 .idcard__back .idcard__role--center { margin-top: 10px; inset: auto; }
-.idcard__back .idcard__role--center span { display: inline; font-size: 1.02rem; }
-.idcard__back .idcard__role--center span + span { margin-left: .3em; }
+.idcard__back .idcard__role--center > span { display: inline; font-size: 1.02rem; }
+.idcard__back .idcard__role--center > span + span { margin-left: .3em; }
 .idcard__back .idcard__ticks--rule { margin-top: 8px; }
 .idcard__details { width: 82%; margin: 10px 0 0; display: grid; gap: 5px; text-align: left; }
 .idcard__details div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: baseline; }
@@ -1086,7 +1090,7 @@ html, body { overflow-x: clip; }
 .idcard__code-strip span { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .56rem; letter-spacing: .3em; color: #D4D4D8; }
 @media (max-width: 600px) {
   .idcard__back .idcard__brand--center { font-size: 1.7rem; }
-  .idcard__back .idcard__role--center span { font-size: .88rem; }
+  .idcard__back .idcard__role--center > span { font-size: .88rem; }
   .idcard__details div { grid-template-columns: 52px 1fr; }
   .idcard__details dd { font-size: .56rem; }
   .idcard__holo { width: 34px; height: 34px; bottom: 50px; right: 20px; }
@@ -1110,8 +1114,8 @@ html, body { overflow-x: clip; }
 /* bigger photo, wider role words behind it */
 .idcard__photo { width: 100%; margin-left: -50%; bottom: 8px; }
 .idcard__front .idcard__role { left: -6px; right: -6px; letter-spacing: .01em; }
-.idcard__front .idcard__role span { font-size: 2.3rem; transform: scaleX(1.08); }
-@media (max-width: 600px) { .idcard__front .idcard__role span { font-size: 2rem; } }
+.idcard__front .idcard__role > span { font-size: 2.3rem; transform: scaleX(1.08); }
+@media (max-width: 600px) { .idcard__front .idcard__role > span { font-size: 2rem; } }
 /* longer strap on tablets and phones so it shows below the top menu */
 @media (max-width: 959px) { .lanyard { height: 720px; } }
 @media (max-width: 600px) { .lanyard { height: 690px; } }
@@ -1147,8 +1151,8 @@ html, body { overflow-x: clip; }
 .idcard__crest svg { width: 100%; height: 100%; }
 .idcard__logo-name--center { margin-top: 10px; font-size: 3rem; }
 .idcard__back .idcard__role--center { margin-top: 26px; }
-.idcard__back .idcard__role--center span { display: block; font-size: 1.6rem; font-style: normal; }
-.idcard__back .idcard__role--center span + span { margin-left: 0; }
+.idcard__back .idcard__role--center > span { display: block; font-size: 1.6rem; font-style: normal; }
+.idcard__back .idcard__role--center > span + span { margin-left: 0; }
 .idcard__back .idcard__ticks--rule { margin-top: 12px; font-size: .8rem; }
 .idcard__back .idcard__pill--big { position: relative; left: auto; bottom: auto; margin-top: 30px; padding: 10px 16px; font-size: .62rem; max-width: 90%; }
 .idcard__back .idcard__year { margin-top: 24px; font-style: italic; letter-spacing: .3em; }
@@ -1157,7 +1161,7 @@ html, body { overflow-x: clip; }
   .idcard__logo-name { font-size: 2rem; }
   .idcard__logo-name--center { font-size: 2.5rem; }
   .idcard__front .idcard__tools { top: 100px; }
-  .idcard__back .idcard__role--center span { font-size: 1.35rem; }
+  .idcard__back .idcard__role--center > span { font-size: 1.35rem; }
   .idcard__back .idcard__pill--big { margin-top: 22px; font-size: .56rem; }
   .idcard__mini--a { bottom: 164px; }
   .idcard__crest { margin-top: 26px; }
@@ -1174,11 +1178,11 @@ html, body { overflow-x: clip; }
 /* ---------- ID card: centered name, role words inside the frame, closer photo ---------- */
 .idcard__logo-name b + b { margin-left: 0; }
 .idcard__front .idcard__role { left: 0; right: 0; letter-spacing: -0.03em; }
-.idcard__front .idcard__role span { font-size: 2.05rem; transform: none; }
+.idcard__front .idcard__role > span { font-size: 2.05rem; transform: none; }
 .idcard__photo { width: 116%; margin-left: -58%; bottom: -34px; }
 .idcard__front .idcard__code, .idcard__front .idcard__vdots { z-index: 1; }
 .idcard__front .idcard__role { z-index: 0; }
-@media (max-width: 600px) { .idcard__front .idcard__role span { font-size: 1.78rem; } }
+@media (max-width: 600px) { .idcard__front .idcard__role > span { font-size: 1.78rem; } }
 .idcard__mini--b { bottom: 74px; }
 @media (max-width: 600px) { .idcard__mini--b { bottom: 66px; } }
 /* photo: allow it to grow past the card width and keep it centered */
@@ -1641,18 +1645,18 @@ img.nav__mark { display: block; width: 36px; height: 36px; padding: 0; border: 0
 .js .tools.is-in > .tool { animation-duration: 0.84s; animation-delay: calc(min(var(--i, 0), 10) * 63ms); }
 
 /* gentle hover motion */
-.stat, .timeline__card, .honors li, .expertise li, .socials a, .btn, .filter, .pf-tab, .cf-dot, .rail__nav {
+.stat, .timeline__card, .honors li, .expertise > li, .socials a, .btn, .filter, .pf-tab, .cf-dot, .rail__nav {
   transition-property: transform, background-color, border-color, color, box-shadow, opacity, width;
   transition-duration: 0.63s; transition-timing-function: var(--ease-soft);
 }
-.stat:hover, .timeline__card:hover, .honors li:hover, .expertise li:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+.stat:hover, .timeline__card:hover, .honors li:hover, .expertise > li:hover { transform: translateY(-4px); border-color: var(--line-strong); }
 .btn:hover, .socials a:hover, .filter:hover { transform: translateY(-2px); }
 .btn:active, .socials a:active, .filter:active, .pf-tab:active, .rail__nav:active { transform: scale(.97); transition-duration: .12s; }
 .rail__nav:hover { transform: scale(1.08); }
 
 @media (prefers-reduced-motion: reduce) {
   .js .stagger > .rise, .js .h-rise { opacity: 1 !important; animation: none !important; }
-  .stat:hover, .timeline__card:hover, .honors li:hover, .expertise li:hover, .btn:hover, .socials a:hover, .filter:hover, .rail__nav:hover { transform: none; }
+  .stat:hover, .timeline__card:hover, .honors li:hover, .expertise > li:hover, .btn:hover, .socials a:hover, .filter:hover, .rail__nav:hover { transform: none; }
 }
 
 /* ---------- Hero entrance (replaces the shorter one above) ----------
@@ -1762,3 +1766,12 @@ img.nav__mark { display: block; width: 36px; height: 36px; padding: 0; border: 0
 .loader__progress { animation-duration: .6s; animation-delay: .3s; }
 .loader__bar span::after { animation-duration: 1s; }
 .loader__center, .loader__progress, .loader__tile, .loader__glyph { transition-duration: .5s, .4s; }
+
+/* ---------- Section headings: one style everywhere ---------- */
+.about__title, .title, .title--xl, .title--case, .pf-title {
+  font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance;
+}
+.subtitle.title--case { font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.03em; text-align: center; }
+#skills .section__head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+#skills .section__sub { max-width: 52ch; margin-inline: auto; text-wrap: balance; }
+#skills .filters { justify-content: center; }
