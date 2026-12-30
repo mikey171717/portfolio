@@ -589,7 +589,7 @@
     update();
   }
 
-  /* ---------- skills: logo strip, filter pills, one card per tool ---------- */
+  /* ---------- skills: a large tile per tool used in a project, small pills for coursework ---------- */
   function initials(name) {
     var w = name.replace(/[^A-Za-z0-9#+ ]/g, " ").trim().split(/\s+/);
     return name.length <= 3 ? name : w.length > 1 ? (w[0][0] + w[1][0]) : name.slice(0, 2);
@@ -598,56 +598,37 @@
     return DATA.projects.filter(function (p) { return !p.placeholder && (p.tech || []).indexOf(name) !== -1; })
       .map(function (p) { return p.short || p.title.split(/[:(]/)[0].trim(); });
   }
-  function skillCard(name, group) {
-    var info = (DATA.skillInfo || {})[name] || {}, used = usedIn(name);
-    var icon = info.icon
-      ? '<span class="tool__icon"><i style="-webkit-mask-image:url(' + esc(info.icon) + ');mask-image:url(' + esc(info.icon) + ')"></i></span>'
+  function toolIcon(name) {
+    var icon = ((DATA.skillInfo || {})[name] || {}).icon;
+    return icon
+      ? '<span class="tool__icon"><i style="-webkit-mask-image:url(' + esc(icon) + ');mask-image:url(' + esc(icon) + ')"></i></span>'
       : '<span class="tool__icon tool__icon--text">' + esc(initials(name)) + "</span>";
-    return '<li class="spot tool" data-group="' + esc(group) + '">' +
-      '<div class="tool__top">' + icon + '<span class="tool__group">' + esc(group) + "</span></div>" +
-      '<h4 class="tool__name">' + esc(name) + "</h4>" +
-      (info.note ? '<p class="tool__note">' + esc(info.note) + "</p>" : "") +
-      '<p class="tool__foot"><span>' + (used.length ? esc(used.join(" · ")) : "Coursework") + "</span>" +
-        (used.length ? "<b>" + used.length + (used.length === 1 ? " project" : " projects") + "</b>" : "") + "</p>" +
-    "</li>";
+  }
+  function toolTile(name, used) {
+    var note = ((DATA.skillInfo || {})[name] || {}).note;
+    return '<li class="spot tool">' + toolIcon(name) + '<div class="tool__body"><h3 class="tool__name">' + esc(name) + "</h3>" +
+      (note ? '<p class="tool__note">' + esc(note) + "</p>" : "") + '<p class="tool__used">' + esc(used.join(", ")) + "</p></div></li>";
+  }
+  function pillRow(label, items) {
+    return items.length ? '<div class="soft"><h3>' + esc(label) + '</h3><ul class="chips">' + items.join("") + "</ul></div>" : "";
   }
   function renderSkills() {
-    var host = $("[data-skills]");
-    var groups = DATA.skills.filter(function (g) { return !/soft/i.test(g.group); });
-    var soft = DATA.skills.filter(function (g) { return /soft/i.test(g.group); });
-    var logos = [];
-    groups.forEach(function (g) { g.items.forEach(function (n) { var i = (DATA.skillInfo || {})[n]; if (i && i.icon) logos.push({ n: n, icon: i.icon }); }); });
-    var strip = logos.map(function (l) { return '<li title="' + esc(l.n) + '"><i style="-webkit-mask-image:url(' + esc(l.icon) + ');mask-image:url(' + esc(l.icon) + ')"></i><span>' + esc(l.n) + "</span></li>"; }).join("");
-    var total = groups.reduce(function (a, g) { return a + g.items.length; }, 0);
-    var opts = [{ value: "All", label: "All tools", count: total }].concat(groups.map(function (g) { return { value: g.group, label: g.group, count: g.items.length }; }));
-    host.innerHTML =
-      '<div class="logo-strip" aria-hidden="true"><ul>' + strip + strip + "</ul></div>" +
-      '<div class="filters reveal" role="group" aria-label="Filter skills by area" data-skill-filters></div>' +
-      '<ul class="tools spotlight">' + groups.map(function (g) { return g.items.map(function (n) { return skillCard(n, g.group); }).join(""); }).join("") + "</ul>" +
-      soft.map(function (g) { return '<div class="soft"><h4>' + esc(g.group) + '</h4><ul class="chips">' + g.items.map(function (x) { return '<li class="chip">' + esc(x) + "</li>"; }).join("") + "</ul></div>"; }).join("");
-    renderFilters($("[data-skill-filters]"), opts, "All", function (v) {
-      $all(".tool", host).forEach(function (c) { c.hidden = v !== "All" && c.getAttribute("data-group") !== v; });
+    var host = $("[data-skills]"), main = [], coursework = [], soft = [];
+    DATA.skills.forEach(function (g) {
+      g.items.forEach(function (n) {
+        if (/soft/i.test(g.group)) { soft.push('<li class="chip">' + esc(n) + "</li>"); return; }
+        var used = usedIn(n);
+        if (used.length) main.push({ n: n, used: used }); else coursework.push('<li class="chip chip--tool">' + toolIcon(n) + esc(n) + "</li>");
+      });
     });
+    host.innerHTML = '<ul class="tools spotlight">' + main.map(function (t) { return toolTile(t.n, t.used); }).join("") + "</ul>" +
+      pillRow("From coursework", coursework) + pillRow("Soft skills", soft);
 
     var list = $("[data-expertise]");
     if (!(DATA.expertise || []).length) { list.hidden = true; list.previousElementSibling.hidden = true; return; }
     list.innerHTML = DATA.expertise.map(function (x) {
       return '<li class="spot"><h4>' + esc(x.title) + "</h4><p>" + esc(x.detail) + "</p>" + tagList(x.tags, "Tools") + "</li>";
     }).join("");
-  }
-
-  /* ---------- filter buttons (projects, certificates) ---------- */
-  function renderFilters(container, options, active, onChange) {
-    container.innerHTML = options.map(function (o) {
-      return '<button type="button" class="filter" data-value="' + esc(o.value) + '" aria-pressed="' + (o.value === active) + '">' + esc(o.label) +
-        '<span class="count" aria-hidden="true">' + o.count + '</span><span class="visually-hidden">, ' + o.count + (o.count === 1 ? " item" : " items") + "</span></button>";
-    }).join("");
-    container.addEventListener("click", function (e) {
-      var btn = e.target.closest(".filter");
-      if (!btn) return;
-      $all(".filter", container).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      onChange(btn.getAttribute("data-value"));
-    });
   }
 
   /* ---------- sideways rows with arrow buttons ---------- */
@@ -791,7 +772,7 @@
       pf.classList.add("pf-hide");
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { pf.classList.remove("pf-hide"); io.disconnect(); }
-      }, { threshold: 0.2 });
+      }, { threshold: 0.08 });
       io.observe(pf);
     }
   }
@@ -810,14 +791,36 @@
         "</div></div></article>";
   }
 
+  // The featured project gets a wide panel; the rest go in the carousel below it.
+  function isShowcase(p) { return !!(p.featured && p.showcase); }
+  function showcase(p, index) {
+    var s = p.showcase;
+    return '<article class="showcase" data-theme="dark" aria-labelledby="showcase-title">' +
+      '<div class="showcase__text">' +
+        '<h3 class="showcase__title" id="showcase-title">' + esc(p.short || p.title) + "</h3>" +
+        (p.short ? '<p class="showcase__full">' + esc(p.title) + "</p>" : "") +
+        '<p class="showcase__desc">' + esc(s.text || p.summary) + "</p>" +
+        '<dl class="showcase__facts">' + (s.facts || []).map(function (f) { return "<div><dt>" + esc(f.label) + "</dt><dd>" + esc(f.value) + "</dd></div>"; }).join("") + "</dl>" +
+        '<div class="showcase__actions"><button type="button" class="pf-btn" data-details="' + index + '">See the full project' + DETAILS_ICON + "</button>" +
+          (p.links && p.links.demo ? '<a class="showcase__link" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>' : "") +
+          (p.links && p.links.github ? '<a class="showcase__link" href="' + esc(p.links.github) + '" target="_blank" rel="noopener">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>' : "") + "</div>" +
+        (p.team ? '<p class="showcase__team">' + esc(p.team) + "</p>" : "") +
+      "</div>" +
+      '<div class="showcase__phones">' + (s.phones || []).map(function (i) { return '<img src="' + esc(i.src) + '" alt="' + esc(i.alt) + '" width="432" height="880" loading="lazy">'; }).join("") + "</div>" +
+    "</article>";
+  }
+
   function renderProjects() {
-    var rail = $("[data-projects]");
-    rail.innerHTML = DATA.projects.map(function (p, i) { return projectCard(p, i); }).join("");
+    var wide = "", cards = "";
+    DATA.projects.forEach(function (p, i) { if (isShowcase(p)) wide += showcase(p, i); else cards += projectCard(p, i); });
+    $("[data-showcase]").innerHTML = wide;
+    $("[data-more]").hidden = !wide || !cards;
+    $("[data-projects]").innerHTML = cards;
   }
 
   function setupProjects() {
     renderProjects();
-    $("[data-projects]").addEventListener("click", function (e) {
+    $("#panel-projects").addEventListener("click", function (e) {
       var b = e.target.closest("[data-details]");
       if (b) openProject(Number(b.getAttribute("data-details")), b);
     });
@@ -1082,7 +1085,7 @@
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     var groups = [
       [".about__bio", ":scope > *"], [".stats", ":scope > *"], [".timeline", ":scope > li"], [".honors", ":scope > li"],
-      ["[data-skill-filters]", ":scope > .filter"], [".tools", ":scope > .tool"], [".expertise", ":scope > li"],
+      [".tools", ":scope > .tool"], [".expertise", ":scope > li"],
       [".folders", ":scope > .folder"], [".contact__intro", ":scope > *"], [".socials", ":scope > li"], [".contact__form", ":scope > *"],
       [".folders-sec .container", ":scope > .folders-hint"], [".site-footer__inner", ":scope > *"]
     ];
@@ -1117,17 +1120,6 @@
     }
     window.addEventListener("scroll", atBottom, { passive: true });
     window.addEventListener("resize", atBottom);
-
-    // re-number the visible tool cards after a filter, so they rise in order
-    var filters = $("[data-skill-filters]");
-    if (filters) filters.addEventListener("click", function () {
-      requestAnimationFrame(function () {
-        $all(".tools > .tool:not([hidden])").forEach(function (t, i) {
-          t.style.setProperty("--i", i);
-          t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
-        });
-      });
-    });
   }
 
   /* ---------- hero drift ----------

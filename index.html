@@ -109,8 +109,8 @@
       <a class="nav__brand" href="#hero" aria-label="Mike John, back to top"><img class="nav__mark" src="assets/logo.svg?v=3" alt="" width="34" height="34"><span class="nav__name">Mike <span>John</span></span></a>
       <ul class="nav__links" id="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Portfolio</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav__tools">
@@ -160,19 +160,6 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 id="skills-title" class="title title--case">Tools &amp; <em>technologies</em> I work with</h2>
-          <p class="section__sub">Pick an area to narrow the list. Each card says what I used the tool for and in which projects.</p>
-        </div>
-        <div class="skills spotlight" data-skills></div>
-        <h3 class="subtitle title--case reveal">What I can <em>help</em> with</h3>
-        <ul class="expertise spotlight" data-expertise></ul>
-      </div>
-    </section>
-
     <!-- PORTFOLIO: folders, a zooming title, then projects and certificates in tabs -->
     <section class="section folders-sec" aria-label="Portfolio at a glance">
       <div class="container">
@@ -200,6 +187,8 @@
         </div>
 
         <div class="pf-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+          <div data-showcase></div>
+          <h3 class="pf-more" data-more hidden>More projects</h3>
           <div class="rail-wrap" data-rail>
             <div class="projects rail" data-projects role="region" aria-roledescription="carousel" aria-label="Projects. Use the left and right arrow keys to move" tabindex="0"></div>
             <button type="button" class="rail__nav rail__nav--prev" data-rail-prev aria-label="Scroll projects back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -213,6 +202,19 @@
             <button type="button" class="rail__nav rail__nav--next" data-rail-next aria-label="Scroll certificates forward"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" data-theme="light" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 id="skills-title" class="title title--case">Tools &amp; <em>technologies</em> I work with</h2>
+          <p class="section__sub">The large tiles are tools I've used in my projects. The small ones are from coursework.</p>
+        </div>
+        <div class="skills spotlight" data-skills></div>
+        <h3 class="subtitle title--case reveal">What I can <em>help</em> with</h3>
+        <ul class="expertise spotlight" data-expertise></ul>
       </div>
     </section>
 

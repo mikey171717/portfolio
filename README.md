@@ -54,7 +54,7 @@ To preview it, double-click `index.html`. Everything works from a local file.
 ```
 
 Notes:
-- Projects appear in the same order as in the file. Put `featured: true` on a project to make it span the full width with its top results listed.
+- Projects appear in the same order as in the file. A project with both `featured: true` and a `showcase` block gets the wide panel at the top of Projects (its text, four key facts and three phone images). The others go in the carousel below it.
 - A project can be in several categories: `category: ["Mobile", "AI/ML"]`.
 - To add a new filter button, such as "Game", add it to `projectCategories` too.
 - Every project is shown. If a filter has more than 9 projects, the first 9 show plus a "Show all" button.
@@ -118,7 +118,7 @@ To update the live site later, edit `js/data.js` (and add images), then upload o
 - Hero: your photo sits in a glowing violet orb, circled by the tools you use (edit `profile.orbit` in `js/data.js`; 6 to 8 fit best). The orb tilts toward the mouse. The role line types itself (edit `profile.roles`).
 - A soft violet glow in the background drifts with the mouse, and card borders light up near the pointer.
 - About: the stat cards come from `profile.stats`. Use `value: "auto:certificates"` to show the certificate count automatically. The education timeline fills with a violet line as visitors scroll.
-- Skills: one card per skill group, then a "What I can help with" row (edit `expertise` in `js/data.js`).
+- Skills: a tool listed in a project's `tech` gets a large tile that names the project. Tools not used in a project show as small "From coursework" pills. Below them is a "What I can help with" row (edit `expertise` in `js/data.js`).
 - Certificates: "View Certificate" opens a viewer where visitors can step through every certificate with the arrows, the arrow keys, a swipe, or the numbered buttons.
 - Keyboard-friendly: skip link, visible focus outlines, and Esc closes every pop-up.
 - Respects "reduce motion": the entrance, orbit, scan line, and glow all stop for visitors who ask for that.

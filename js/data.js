@@ -208,6 +208,7 @@ window.PORTFOLIO = {
     {
       id: "beyond-the-crack",
       featured: true,
+      short: "Cracker",   // the name used on the skill tiles and the showcase
       title: "Beyond the Crack: Predictive Structural Risk Detection Through Image Processing",
       category: ["Mobile", "AI/ML"],
       summary:
@@ -218,6 +219,22 @@ window.PORTFOLIO = {
       team: "Capstone project, team of 5",
       date: "Feb 2026 – Dec 2026",
       tech: ["Flutter", "Python", "Flask", "OpenCV", "TensorFlow Lite", "Firestore"],
+      // The wide showcase at the top of Projects. Only a project with "featured" and "showcase" gets one.
+      showcase: {
+        text: "An Android app that measures a wall crack from one photo, then gives its width, length, type, risk level and recommended next steps.",
+        facts: [
+          { value: "99.87%", label: "crack detection accuracy" },
+          { value: "±0.25 mm", label: "crack width accuracy" },
+          { value: "About 7 sec", label: "from photo to result" },
+          { value: "3", label: "licensed civil engineers validated the risk engine" }
+        ],
+        // left, middle, right
+        phones: [
+          { src: "assets/projects/beyond-the-crack/phone-capture.webp", alt: "Cracker with a photo of a cracked wall and its scale marker, ready to assess" },
+          { src: "assets/projects/beyond-the-crack/phone-result.webp", alt: "The same crack traced in red, with a Moderate risk level of 40 out of 100" },
+          { src: "assets/projects/beyond-the-crack/phone-details.webp", alt: "Crack analysis showing a vertical crack 0.8 mm wide and 147.42 mm long" }
+        ]
+      },
       thumbnail: "assets/projects/beyond-the-crack/ui-cover.jpg",
       thumbnailAlt: "Three phones showing the Cracker home screen, a crack outlined in red with a Moderate risk level, and the crack measurements",
       links: {
